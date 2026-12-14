@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLink SP — O LinkedIn Pago da Enfermagem | J. Stracci</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .hero-gradient { background: radial-gradient(circle at top right, rgba(13, 148, 136, 0.14), transparent 45%), radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.10), transparent 40%), #0f172a; }
+    input[type="range"] { accent-color: #0d9488; }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-teal-600/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-slate-900 text-lg tracking-tight block leading-none">CareLink <span class="text-teal-600">SP</span></span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">By J. Stracci</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#problema" class="hover:text-teal-600 transition">O Gargalo</a>
+        <a href="#mercado" class="hover:text-teal-600 transition">Mercado SP</a>
+        <a href="#modelo" class="hover:text-teal-600 transition">Modelo 3 Pontas</a>
+        <a href="#simulador" class="hover:text-teal-600 transition">Simulador MRR</a>
+        <a href="#roadmap" class="hover:text-teal-600 transition">Roadmap</a>
+      </nav>
+      <a href="#simulador" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-teal-600 transition shadow-sm">
+        Simular R$ 100k
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-gradient text-white pt-28 pb-16 sm:pt-32 sm:pb-24 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Copy -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Tese Executiva • SaaS B2B2C em São Paulo
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          O <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-400">LinkedIn Pago</span> da Enfermagem e Cuidados em São Paulo.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Substituímos o caos dos grupos informais de WhatsApp e o custo lento das agências por um diretório qualificado com <strong>Coren verificado, reputação regional</strong> e <strong>chat blindado</strong> — sem risco trabalhista de "Uber de plantões".
+        </p>
+
+        <!-- Key Badges -->
+        <div class="grid grid-cols-3 gap-3 pt-2">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-teal-300">660 mil</div>
+            <div class="text-[11px] sm:text-xs text-slate-400">Profissionais em SP</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-emerald-300">R$ 100k</div>
+            <div class="text-[11px] sm:text-xs text-slate-400">Meta MRR / mês</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-amber-300">50–60%</div>
+            <div class="text-[11px] sm:text-xs text-slate-400">Margem Líquida Alvo</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#modelo" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-bold text-sm hover:brightness-110 transition shadow-lg shadow-teal-500/25">
+            Ver Modelo de Negócio
+          </a>
+          <a href="#anti-uber" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold text-sm hover:bg-white/15 transition">
+            Por que NÃO "Uber"?
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Mobile App Preview -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[340px] bg-slate-950 rounded-[2.4rem] p-3 border-4 border-slate-800 shadow-2xl shadow-teal-950/60">
+          <div class="bg-slate-50 text-slate-900 rounded-[1.8rem] overflow-hidden">
+            <!-- Phone Status Bar -->
+            <div class="bg-teal-600 text-white px-4 pt-4 pb-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-bold text-sm">CareLink SP</span>
+                <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-semibold">PJ Ativa • R$ 100/mês</span>
+              </div>
+              <div class="flex gap-1.5 overflow-x-auto pb-1">
+                <button onclick="filterMock('Zona Sul')" id="btn-zs" class="zone-btn px-2.5 py-1 rounded-lg bg-white text-teal-700 text-[11px] font-bold shrink-0">Zona Sul</button>
+                <button onclick="filterMock('Grande ABC')" id="btn-abc" class="zone-btn px-2.5 py-1 rounded-lg bg-teal-700/60 text-white text-[11px] font-semibold shrink-0">Grande ABC</button>
+                <button onclick="filterMock('Centro')" id="btn-centro" class="zone-btn px-2.5 py-1 rounded-lg bg-teal-700/60 text-white text-[11px] font-semibold shrink-0">Centro</button>
+              </div>
+            </div>
+
+            <!-- Phone Body -->
+            <div class="p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500" id="mock-region-title">Melhores da Zona Sul</span>
+                <span class="text-[11px] font-semibold text-amber-600 flex items-center gap-1">★ Selo Ativo</span>
+              </div>
+
+              <!-- Card 1 -->
+              <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 font-bold flex items-center justify-center text-sm">MS</div>
+                    <div>
+                      <div class="font-bold text-sm text-slate-900 leading-tight" id="mock-p1-name">Mariana S.</div>
+                      <div class="text-[11px] text-slate-500" id="mock-p1-loc">Técnica de Enfermagem • Moema</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">★ Recomendada</span>
+                </div>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-semibold">✓ Coren Verificado</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">ILPI / Alzheimer</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">4.9 ★ (14 elogios)</span>
+                </div>
+                <p class="text-[11px] text-slate-600 italic bg-slate-50 p-2 rounded-lg border border-slate-100">
+                  "Pontualíssima na cobertura noturna da nossa casa de repouso." — ILPI Vila Nova
+                </p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[10px] text-slate-400">🔒 Tel/WhatsApp ocultos</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-[11px] font-bold">Enviar Mensagem</span>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-1.5">
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">RC</div>
+                    <div>
+                      <div class="font-bold text-xs text-slate-900" id="mock-p2-name">Rafael C.</div>
+                      <div class="text-[10px] text-slate-500" id="mock-p2-loc">Enfermeiro • Brooklin</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-amber-500">4.8 ★</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-semibold">✓ Coren Verificado</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">Home Care / NEAD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O PROBLEMA & MERCADO SP -->
+  <section id="problema" class="py-14 sm:py-20 px-4 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Diagnóstico de Mercado</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold mt-2 text-slate-900">Por que o modelo atual quebrou</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-2">Instituições e famílias ficam reféns entre o risco sanitário do WhatsApp e o custo das agências tradicionais.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold mb-4">!</div>
+        <h3 class="font-display font-bold text-lg text-slate-900">Caos do WhatsApp</h3>
+        <p class="text-sm text-slate-600 mt-2">Entrega velocidade em minutos, mas sem checagem de Coren, sem histórico de faltas (<em>no-show</em>) e alto risco de calote ou fraude de identidade.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold mb-4">$</div>
+        <h3 class="font-display font-bold text-lg text-slate-900">Agências Caras &amp; Lentas</h3>
+        <p class="text-sm text-slate-600 mt-2">Cobram margens altas (23%–45% nos EUA) e demoram horas ou dias para responder fora do horário comercial — inviável para pequenas ILPIs.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold mb-4">✓</div>
+        <h3 class="font-display font-bold text-lg text-slate-900">Déficit Prático &amp; RDC 502</h3>
+        <p class="text-sm text-slate-600 mt-2">Com <strong>50,3%</strong> das vagas de formação via EaD (2022), só ter registro não garante aptidão. E uma falta em ILPI viola a <strong>RDC ANVISA 502/2021</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS DE SÃO PAULO -->
+  <section id="mercado" class="py-12 sm:py-16 bg-slate-900 text-white px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Escala em São Paulo</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold mt-1">Liquidez massiva dos dois lados</h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">Piso congelado desde 2022 e escala 12x36 empurram profissionais para extras; envelhecimento e custos pressionam clínicas.</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
+          <div class="font-display text-2xl sm:text-4xl font-extrabold text-teal-400">660 mil</div>
+          <div class="text-xs sm:text-sm font-semibold text-white mt-1">Profissionais Coren-SP</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-1">~339 mil técnicos; 62,4% concentrados na Capital e &gt;60 mil no ABC.</div>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
+          <div class="font-display text-2xl sm:text-4xl font-extrabold text-emerald-400">4.545</div>
+          <div class="text-xs sm:text-sm font-semibold text-white mt-1">ILPIs mapeadas em SP</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-1">3.723 CNPJs ativos a 4.545 cadastros (1.377 só na Capital).</div>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
+          <div class="font-display text-2xl sm:text-4xl font-extrabold text-amber-400">+98,5%</div>
+          <div class="text-xs sm:text-sm font-semibold text-white mt-1">Pressão no Home Care</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Impacto projetado do Piso na folha; Sudeste detém 41,5% do setor.</div>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
+          <div class="font-display text-2xl sm:text-4xl font-extrabold text-sky-400">7,65M</div>
+          <div class="text-xs sm:text-sm font-semibold text-white mt-1">Pessoas 60+ em SP</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Censo 2022; faixa 65+ saltou de 3,2M para 5,3M em uma década.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE NÃO UBER DE PLANTÕES -->
+  <section id="anti-uber" class="py-14 sm:py-20 px-4 max-w-6xl mx-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-600">Blindagem de Modelo</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1 text-slate-900">Por que NÃO fazemos o "Uber de Plantões"</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">Intermediar pagamento por turno no Brasil cria três bombas-relógio que eliminam a margem.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-5 space-y-3">
+          <div class="font-display font-bold text-rose-800 text-base">❌ Modelo "Uber" (Transacional)</div>
+          <ul class="text-sm text-rose-950/80 space-y-2">
+            <li>• <strong>Risco CLT Letal:</strong> Metas, bloqueios por recusa e escalas fixas geram vínculo trabalhista (STF afastou Tema 1389 em ação concreta em fev/2026).</li>
+            <li>• <strong>Quebra de Caixa:</strong> Hospitais pagam em 30–60 dias enquanto o plantonista exige PIX em 24h.</li>
+            <li>• <strong>Margem Esmagada:</strong> Agências operam com apenas 8%–12% de EBITDA e sofrem fuga para o WhatsApp.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-teal-50/80 border border-teal-200 p-5 space-y-3">
+          <div class="font-display font-bold text-teal-900 text-base">✅ Modelo CareLink SP (Diretório SaaS)</div>
+          <ul class="text-sm text-teal-950/80 space-y-2">
+            <li>• <strong>Zero Subordinação:</strong> Não agenda escalas, não fixa preço de plantão e não intermedia salários.</li>
+            <li>• <strong>Caixa Sempre Positivo:</strong> Receita recorrente mensal antecipada (PIX/Cartão), sem financiar folha.</li>
+            <li>• <strong>Retenção por Reputação:</strong> Quem sai perde o <em>Selo de Recomendação</em>, o ranking na região e o acesso a novos contatos no chat blindado.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELO 3 PONTAS -->
+  <section id="modelo" class="py-12 sm:py-16 bg-slate-100 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Precificação &amp; Ecossistema</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold mt-1 text-slate-900">Motor de Receita em 3 Pontas</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">Entrada sem atrito para encher a base, monetização imediata no B2B e chat fechado contra evasão.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Profissional -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-teal-500 shadow-md relative flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 text-[11px] font-bold uppercase">Oferta (Base)</span>
+            <h3 class="font-display text-xl font-extrabold mt-3">Profissionais</h3>
+            <p class="text-xs text-slate-500 mt-1">Enfermeiros, Técnicos, Auxiliares e Cuidadores</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-display text-3xl font-extrabold text-slate-900">R$ 25</span>
+              <span class="text-sm text-slate-500">/mês</span>
+            </div>
+            <div class="mt-1 inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">
+              1º e 2º mês 100% GRÁTIS (Trial)
+            </div>
+            <ul class="mt-5 space-y-2 text-sm text-slate-600">
+              <li>✓ Vitrine regional com Coren verificado</li>
+              <li>✓ Acúmulo de estrelinhas e elogios</li>
+              <li>✓ Selo de Recomendação no topo da busca</li>
+              <li>✓ Alerta de contatos direto no WhatsApp</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
+            Custa menos de <strong>10% de 1 único plantão</strong> de técnico (~R$ 277 ref. piso).
+          </div>
+        </div>
+
+        <!-- Empresa PJ -->
+        <div class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-lg flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase">Demanda B2B</span>
+            <h3 class="font-display text-xl font-extrabold mt-3">Empresas PJ</h3>
+            <p class="text-xs text-slate-400 mt-1">ILPIs, Casas de Repouso, Home Care e Clínicas</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-display text-3xl font-extrabold text-white">R$ 100</span>
+              <span class="text-sm text-slate-400">/mês</span>
+            </div>
+            <div class="mt-1 inline-block px-2 py-0.5 rounded bg-white/10 text-amber-300 text-xs font-bold">
+              Pagamento desde o Dia 1
+            </div>
+            <ul class="mt-5 space-y-2 text-sm text-slate-300">
+              <li>✓ Acesso ilimitado ao banco por região</li>
+              <li>✓ Filtro por especialidade (UTI, ILPI, NEAD)</li>
+              <li>✓ Ranking dos mais elogiados do bairro</li>
+              <li>✓ Chat interno ilimitado sem taxa por turno</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
+            Mais barato que <strong>1 única diária de agência</strong> tradicional.
+          </div>
+        </div>
+
+        <!-- Família PF -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 text-[11px] font-bold uppercase">Motor de Volume</span>
+            <h3 class="font-display text-xl font-extrabold mt-3">Famílias (PF)</h3>
+            <p class="text-xs text-slate-500 mt-1">Cuidados domiciliares e pós-operatório</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-display text-3xl font-extrabold text-slate-900">Grátis</span>
+            </div>
+            <div class="mt-1 inline-block px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-bold">
+              Ponta Gratuita (Anti-spam: 5 chats/dia)
+            </div>
+            <ul class="mt-5 space-y-2 text-sm text-slate-600">
+              <li>✓ Busca livre por bairro e recomendações</li>
+              <li>✓ Segurança de perfil verificado antes do contato</li>
+              <li>✓ Avalia o profissional após o atendimento</li>
+              <li>✓ Gera demanda constante para o trial converter</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
+            Injeta contatos e avaliações que retêm os profissionais no mês 3.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR INTERATIVO DE MRR -->
+  <section id="simulador" class="py-14 sm:py-20 px-4 max-w-5xl mx-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 to-teal-950 text-white p-6 sm:p-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-300">Simulador Financeiro ao Vivo</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Caminho para R$ 100 mil/mês</h2>
+        <p class="text-slate-300 text-sm mt-1">Arraste os controles abaixo para simular cenários reais de assinantes em São Paulo.</p>
+      </div>
+
+      <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <!-- Sliders -->
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-2">
+              <label for="slider-pj">Empresas PJ (R$ 100/mês)</label>
+              <span id="val-pj" class="text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-lg">200 empresas</span>
+            </div>
+            <input id="slider-pj" type="range" min="20" max="1000" step="10" value="200" class="w-full h-2.5 bg-slate-200 rounded-lg cursor-pointer" oninput="updateSim()" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>20</span><span>Meta: 200</span><span>1.000 (de ~4.545 ILPIs)</span></div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-2">
+              <label for="slider-pro">Profissionais Pagantes (R$ 25/mês)</label>
+              <span id="val-pro" class="text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-lg">3.200 pros</span>
+            </div>
+            <input id="slider-pro" type="range" min="200" max="20000" step="200" value="3200" class="w-full h-2.5 bg-slate-200 rounded-lg cursor-pointer" oninput="updateSim()" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>200</span><span>Meta: 3.200</span><span>20.000 (R$ 500k)</span></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            <strong>Penetração em SP:</strong> <span id="sim-pen" class="font-bold text-slate-900">0,48%</span> da base atual de 660 mil profissionais registrados no Coren-SP.
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Receita Mensal Recorrente (MRR)</div>
+            <div id="sim-mrr" class="font-display text-4xl font-extrabold text-teal-600 mt-1">R$ 100.000</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+            <div>
+              <div class="text-[11px] text-slate-500 font-medium">Receita Anual (ARR)</div>
+              <div id="sim-arr" class="font-display font-bold text-lg text-slate-900">R$ 1.200.000</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-medium">Lucro Líquido Est. (55%)</div>
+              <div id="sim-profit" class="font-display font-bold text-lg text-emerald-600">R$ 55.000/mês</div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Progresso da Meta (R$ 100k)</span>
+              <span id="sim-pct">100%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+              <div id="sim-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-200" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARQUITETURA & ROADMAP -->
+  <section id="roadmap" class="py-12 sm:py-16 bg-slate-900 text-white px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <!-- Tech Stack -->
+      <div class="space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Engenharia J. Stracci</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Arquitetura Enxuta &amp; Anti-Loop</h2>
+        <p class="text-sm text-slate-400">Construção modular (<em>Feature Slices</em>) com segurança bancária de dados e notificações externas automatizadas.</p>
+        <div class="space-y-3 pt-2">
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+            <div class="font-bold text-sm text-teal-300">1. Frontend Modular</div>
+            <div class="text-xs text-slate-300 mt-1">React 19 + TypeScript + Tailwind CSS • Vitrine, Chat com filtro anti-evasão (Regex + IA) e Paywall.</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+            <div class="font-bold text-sm text-emerald-300">2. Banco Blindado (Supabase + PIX)</div>
+            <div class="text-xs text-slate-300 mt-1">PostgreSQL com Row Level Security (RLS) travando mensagens de inadimplentes e ocultando telefones/CPF da API pública.</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+            <div class="font-bold text-sm text-amber-300">3. Motor WhatsApp (VPS + n8n + Redis)</div>
+            <div class="text-xs text-slate-300 mt-1">Hostinger EasyPanel + Evolution/Z-API: avisa a enfermeira no WhatsApp quando chega mensagem (cooldown 5 min) e capta cadastros por áudio (Whisper).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap -->
+      <div class="space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Execução Hiperlocal</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Roadmap de Lançamento em SP</h2>
+        <p class="text-sm text-slate-400">Foco inicial na <strong>Zona Sul da Capital + Grande ABC</strong> para gerar liquidez imediata por bairro.</p>
+        <div class="space-y-4 pt-2 border-l-2 border-teal-500/40 pl-5">
+          <div>
+            <span class="text-xs font-bold text-teal-300 uppercase">Semanas 1–2 • Oferta</span>
+            <h3 class="font-bold text-base">Popular Banco com 60 Dias Grátis</h3>
+            <p class="text-xs text-slate-300 mt-1">Captação via grupos de WhatsApp e Agente de IA recebendo áudios e validando Coren-SP.</p>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-emerald-300 uppercase">Semanas 3–6 • Demanda Pagante</span>
+            <h3 class="font-bold text-base">Ativar 50–100 ILPIs e Home Care (R$ 100/mês)</h3>
+            <p class="text-xs text-slate-300 mt-1">Prospecção B2B mostrando profissionais reais avaliados na mesma região + entrada gratuita de famílias.</p>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-amber-300 uppercase">Mês 3+ • Conversão &amp; Escala</span>
+            <h3 class="font-bold text-base">Virada Recorrente (R$ 25/mês) &amp; Expansão</h3>
+            <p class="text-xs text-slate-300 mt-1">Régua automática no n8n mostrando visualizações e contatos recebidos antes do fim do trial; expansão para Campinas e restante de SP.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-800 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div><strong class="text-white">CareLink SP</strong> • Apresentação Executiva desenvolvida por <strong class="text-teal-400">J. Stracci</strong></div>
+      <div>Modelo SaaS 3 Pontas • Sem intermediação trabalhista • Baseline Dez/2026</div>
+    </div>
+  </footer>
+
+  <script>
+    const mockData = {
+      'Zona Sul': {
+        title: 'Melhores da Zona Sul',
+        p1Name: 'Mariana S.', p1Loc: 'Técnica de Enfermagem • Moema',
+        p2Name: 'Rafael C.', p2Loc: 'Enfermeiro • Brooklin'
+      },
+      'Grande ABC': {
+        title: 'Melhores do Grande ABC',
+        p1Name: 'Camila R.', p1Loc: 'Técnica de Enfermagem • Santo André',
+        p2Name: 'Patrícia L.', p2Loc: 'Cuidadora Sênior • São Bernardo'
+      },
+      'Centro': {
+        title: 'Melhores do Centro SP',
+        p1Name: 'Juliana M.', p1Loc: 'Enfermeira • Bela Vista',
+        p2Name: 'Lucas T.', p2Loc: 'Técnico de Enfermagem • Higienópolis'
+      }
+    };
+
+    function filterMock(zone) {
+      const d = mockData[zone];
+      document.getElementById('mock-region-title').textContent = d.title;
+      document.getElementById('mock-p1-name').textContent = d.p1Name;
+      document.getElementById('mock-p1-loc').textContent = d.p1Loc;
+      document.getElementById('mock-p2-name').textContent = d.p2Name;
+      document.getElementById('mock-p2-loc').textContent = d.p2Loc;
+      document.querySelectorAll('.zone-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-teal-700', 'font-bold');
+        btn.classList.add('bg-teal-700/60', 'text-white', 'font-semibold');
+      });
+      const activeMap = { 'Zona Sul': 'btn-zs', 'Grande ABC': 'btn-abc', 'Centro': 'btn-centro' };
+      const activeBtn = document.getElementById(activeMap[zone]);
+      activeBtn.classList.remove('bg-teal-700/60', 'text-white', 'font-semibold');
+      activeBtn.classList.add('bg-white', 'text-teal-700', 'font-bold');
+    }
+
+    function fmtBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
+    function updateSim() {
+      const pj = parseInt(document.getElementById('slider-pj').value, 10);
+      const pro = parseInt(document.getElementById('slider-pro').value, 10);
+      const mrr = (pj * 100) + (pro * 25);
+      const arr = mrr * 12;
+      const profit = Math.round(mrr * 0.55);
+      const pct = Math.min(100, Math.round((mrr / 100000) * 100));
+      const pen = ((pro / 660000) * 100).toFixed(2).replace('.', ',');
+
+      document.getElementById('val-pj').textContent = pj.toLocaleString('pt-BR') + ' empresas';
+      document.getElementById('val-pro').textContent = pro.toLocaleString('pt-BR') + ' pros';
+      document.getElementById('sim-mrr').textContent = fmtBRL(mrr);
+      document.getElementById('sim-arr').textContent = fmtBRL(arr);
+      document.getElementById('sim-profit').textContent = fmtBRL(profit) + '/mês';
+      document.getElementById('sim-pen').textContent = pen + '%';
+      document.getElementById('sim-pct').textContent = Math.round((mrr / 100000) * 100) + '%';
+      document.getElementById('sim-bar').style.width = pct + '%';
+    }
+  </script>
+</body>
+</html>
