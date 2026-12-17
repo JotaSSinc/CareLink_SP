@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLink SP · Documento de Arquitetura Unificada (Edição 3 · 100% Cloud) — J. Stracci</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="doc-paper antialiased selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- NAVBAR CENTRAL (MESMA BASE DO INDEX) -->
+  <header class="no-print sticky top-0 z-50 glass border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" class="flex items-center gap-2 font-display font-extrabold text-zinc-900 text-base truncate">
+          <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs font-black shrink-0">CL</span>
+          <span>CareLink SP</span>
+        </a>
+        <span class="hidden sm:inline-block text-xs text-zinc-500 border-l border-zinc-200 pl-2.5">
+          Arquitetura de Sistemas · Edição 3 (100% Cloud)
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-2 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">← 01. Visão &amp; Requisitos</a>
+        <a href="./arquitetura.html" class="px-3 py-1.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">02. Arquitetura Unificada</a>
+        <a href="https://cmf-materiais.pages.dev/Arq" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md text-zinc-600 hover:bg-zinc-100 transition">Ref. Arq Ed. 2 ↗</a>
+        <a href="https://cmf-materiais.pages.dev/framework/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md text-zinc-600 hover:bg-zinc-100 transition">Framework CMF 3.1.0 ↗</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobileTocBtn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-md border border-zinc-300 bg-white text-xs font-semibold">☰ Sumário</button>
+        <button onclick="window.print()" type="button" class="px-3 py-1.5 rounded-md bg-zinc-900 text-white text-xs font-semibold hover:bg-teal-700 transition cursor-pointer">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+    <!-- SIDEBAR SUMÁRIO + BUSCA (PADRÃO TÉCNICO /ARQ) -->
+    <aside id="sidebar" class="no-print hidden lg:block lg:col-span-3 border-r border-zinc-200 bg-zinc-50/70 p-5 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto space-y-4">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Sumário Técnico</div>
+        <input id="docSearch" type="search" placeholder="Filtrar assunto (ex.: RLS, sql, A7, selo)..."
+               class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600" />
+      </div>
+
+      <nav class="space-y-0.5">
+        <a href="#s1" class="toc-link">1 · Decisão e Escopo Unificado</a>
+        <a href="#s2" class="toc-link">2 · C4 Model e Topologia 100% Cloud</a>
+        <a href="#s3" class="toc-link">3 · De-Para de Stack (Zero n8n / VPS)</a>
+        <a href="#s4" class="toc-link">4 · Regras de Negócio (RN-01..RN-10)</a>
+        <a href="#s5" class="toc-link">5 · Auditoria Completa A1–A18</a>
+        <a href="#s6" class="toc-link">6 · Contrato SQL (`api`, `public`, `app`)</a>
+        <a href="#s7" class="toc-link">7 · Matriz de Acesso (Identidade × Ação)</a>
+        <a href="#s8" class="toc-link">8 · Frontend SSR, Feature Slices &amp; Tipos</a>
+        <a href="#s9" class="toc-link">9 · Fluxos Críticos (Chat, PIX, Coren)</a>
+        <a href="#s10" class="toc-link">10 · Controles CMF 3.1.0, QA e Migrações</a>
+        <a href="#s11" class="toc-link">11 · Decisões Pendentes (Christian)</a>
+      </nav>
+
+      <div class="pt-4 border-t border-zinc-200 flex flex-col gap-2">
+        <button id="toggleDetailsBtn" type="button" class="w-full px-3 py-1.5 rounded-md border border-zinc-300 bg-white text-xs font-semibold hover:bg-zinc-100 cursor-pointer">
+          Fechar todos detalhes
+        </button>
+        <a href="./index.html" class="w-full text-center px-3 py-1.5 rounded-md bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700">
+          ← Voltar para Visão Executiva
+        </a>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL DENSO -->
+    <main class="lg:col-span-9 p-5 sm:p-8 lg:p-10 space-y-8 min-w-0">
+
+      <!-- CABEÇALHO TÉCNICO -->
+      <header class="bg-white border border-zinc-200 rounded-lg p-6 space-y-3">
+        <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+          <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">100% Cloud · Worker SSR + Supabase</span>
+          <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800">técnica</span>
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">escopo unificado</span>
+          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800">Proposto · Sem código em execução ainda</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-900">
+          CareLink SP — Especificação de Arquitetura Unificada (Edição 3)
+        </h1>
+        <p class="text-sm text-zinc-600 leading-relaxed">
+          Documento de engenharia destinado a arquitetos e desenvolvedores (humanos ou LLMs) aplicando o <strong>Framework CMF 3.1.0</strong>.
+          Consolida todas as regras de negócio de <code class="font-mono text-xs bg-zinc-100 px-1 rounded">index.html</code> sobre a arquitetura enxuta e auditada de <code class="font-mono text-xs bg-zinc-100 px-1 rounded">/Arq</code>:
+          <strong>Cloudflare Worker único (SSR + BFF + Cron)</strong> + <strong>Supabase PostgreSQL (São Paulo) expondo exclusivamente o esquema <code class="font-mono text-xs bg-zinc-100 px-1 rounded">api</code> com RLS</strong>, eliminando VPS, n8n, Redis separado, <code class="font-mono text-xs bg-zinc-100 px-1 rounded">HashRouter</code> e <code class="font-mono text-xs bg-zinc-100 px-1 rounded">localStorage</code> de negócio.
+        </p>
+        <div class="pt-3 border-t border-zinc-200 text-xs text-zinc-500 flex flex-wrap gap-x-5 gap-y-1">
+          <span><strong>Empresa:</strong> J. Stracci</span>
+          <span><strong>Responsável:</strong> Christian</span>
+          <span><strong>Data:</strong> 17/12/2026</span>
+          <span><strong>Regra CMF P-1:</strong> Todo controle aqui é <em>proposta</em> até possuir migração + teste <code class="font-mono">pgTAP</code> / Playwright verde.</span>
+        </div>
+      </header>
+
+      <!-- 1. DECISÃO E ESCOPO UNIFICADO -->
+      <section id="s1" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">1 · Decisão</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Conciliação de Escopo: Negócio Completo × Arquitetura Enxuta</h2>
+        <p class="text-sm text-zinc-700">
+          O escopo oficial de negócio mantém o produto completo das 3 pontas, enquanto a infraestrutura corta todas as peças desnecessárias de servidor próprio:
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse border border-zinc-200">
+            <thead class="bg-zinc-100 text-zinc-800">
+              <tr>
+                <th class="border border-zinc-200 p-2.5 text-left">Domínio</th>
+                <th class="border border-zinc-200 p-2.5 text-left">Requisito Oficial (Christian / `index.html`)</th>
+                <th class="border border-zinc-200 p-2.5 text-left">Decisão de Implementação (Edição 3 · 100% Cloud)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 text-zinc-700">
+              <tr>
+                <td class="border border-zinc-200 p-2.5 font-semibold">Planos e Cotas</td>
+                <td class="border border-zinc-200 p-2.5">Profissional R$ 25/mês (60 dias grátis no 1º CPF); PJ R$ 100/mês desde o Dia 1; Família PF Grátis (máx. 5 chats/dia).</td>
+                <td class="border border-zinc-200 p-2.5">Histórico em <code class="font-mono text-xs">assinatura → periodo</code>, idempotência <code class="font-mono text-xs">app.evento_provedor</code> e função SQL <code class="font-mono text-xs">app.pode_interagir()</code>.</td>
+              </tr>
+              <tr>
+                <td class="border border-zinc-200 p-2.5 font-semibold">Vitrine &amp; Selo</td>
+                <td class="border border-zinc-200 p-2.5">Busca por zona/distrito ("Melhores da Região"), Coren verificado, estrelas (1–5), elogios e Selo de Recomendação.</td>
+                <td class="border border-zinc-200 p-2.5">Catálogo oficial <code class="font-mono text-xs">area</code>; view <code class="font-mono text-xs">api.vitrine_profissionais</code>; SSR <code class="font-mono text-xs">/p/:slug</code>; trigger SQL exclusivo para nota e selo.</td>
+              </tr>
+              <tr>
+                <td class="border border-zinc-200 p-2.5 font-semibold">Chat Blindado</td>
+                <td class="border border-zinc-200 p-2.5">Comunicação interna sem expor telefone/WhatsApp/e-mail; paywall para expirados/inadimplentes.</td>
+                <td class="border border-zinc-200 p-2.5">Endpoint <code class="font-mono text-xs">/api/chat/enviar</code> + RPC <code class="font-mono text-xs">api.iniciar_ou_enviar_mensagem</code> com regex anti-evasão no servidor e retenção de conteúdo na API.</td>
+              </tr>
+              <tr>
+                <td class="border border-zinc-200 p-2.5 font-semibold">Notificação WhatsApp</td>
+                <td class="border border-zinc-200 p-2.5">Avisar no WhatsApp quando receber contato ou próximo do fim do trial, sem expor dados privados.</td>
+                <td class="border border-zinc-200 p-2.5"><strong>Zero n8n / Zero VPS:</strong> Outbox transacional <code class="font-mono text-xs">app.saida</code> (cooldown 5 min) consumida pelo Cron de 1 min do Cloudflare Worker via API HTTP.</td>
+              </tr>
+              <tr>
+                <td class="border border-zinc-200 p-2.5 font-semibold">IA e Custos</td>
+                <td class="border border-zinc-200 p-2.5">IA apoiando engenharia (Claude/Codex); sem expor dados pessoais/clínicos em produção.</td>
+                <td class="border border-zinc-200 p-2.5">Chaves 100% server-side; MVP roda sem dependência de LLM no fluxo crítico (menor latência e custo).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. C4 MODEL -->
+      <section id="s2" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">2 · C4 Model</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Contexto, Contêineres e Fronteiras de Confiança</h2>
+        <pre class="p-4 rounded-md bg-zinc-900 text-zinc-100 text-xs font-mono overflow-x-auto leading-relaxed">
+[Atores: Profissional | Empresa PJ | Família PF | Admin | Bot Preview WhatsApp]
+        │
+        │ HTTPS + Turnstile (Anti-bot)
+        ▼
+┌────────────────────────────────────────────────────────────────────────────┐
+│ CLOUDFLARE WORKER (Único Runtime da Aplicação · Edge Global)               │
+│  1. SSR (React 19 + React Router v7 Framework Mode) -> /p/:slug, /explorar │
+│  2. BFF / API (/api/*) -> Sanitizador chat, Checkout, Upload assinado      │
+│  3. Webhooks (/webhooks/pagamento) -> HMAC + idempotência                  │
+│  4. Scheduled Cron (1 min) -> Consome `app.saida` -> API WhatsApp HTTP     │
+└────────────────────────────────────────────────────────────────────────────┘
+        │                                       │
+        │ Data API (apenas schema `api`)        │ Service Role restrita (BFF/Cron)
+        ▼                                       ▼
+┌────────────────────────────────────────────────────────────────────────────┐
+│ SUPABASE (Região South America · São Paulo)                                │
+│  ├── Schema `api`    (ÚNICO exposto: Views security_invoker + RPCs)        │
+│  ├── Schema `public` (Tabelas com RLS ativo, bloqueado na Data API)        │
+│  ├── Schema `app`    (Regras internas, `app.saida`, `evento_provedor`)     │
+│  ├── Auth            (JWT · `auth.uid()` · Papéis em `papel_pessoa`)       │
+│  └── Storage         (Bucket privado `evidencias`: Coren / Comprovantes)   │
+└────────────────────────────────────────────────────────────────────────────┘
+        │
+        └──► Externos Diretos (chamados só pelo Worker): Gateway PIX/Cartão + API WhatsApp HTTP (Meta / Z-API)</pre>
+      </section>
+
+      <!-- 3. DE-PARA DE STACK -->
+      <section id="s3" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">3 · Topologia Cloud</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">De-Para da Infraestrutura e Previsão de Custos</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse border border-zinc-200">
+            <thead class="bg-zinc-100">
+              <tr>
+                <th class="border border-zinc-200 p-2.5 text-left">Peça Anterior (Descartada)</th>
+                <th class="border border-zinc-200 p-2.5 text-left">Substituição 100% Cloud</th>
+                <th class="border border-zinc-200 p-2.5 text-left">Motivo de Engenharia</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 text-zinc-700">
+              <tr><td class="border border-zinc-200 p-2.5">VPS Hostinger + EasyPanel + n8n</td><td class="border border-zinc-200 p-2.5">Cloudflare Worker (Cron 1 min + <code class="font-mono text-xs">/api/*</code>)</td><td class="border border-zinc-200 p-2.5">Elimina administração de SO/Docker, backup manual de JSON e falhas de painel low-code.</td></tr>
+              <tr><td class="border border-zinc-200 p-2.5">Redis Cloud (Cooldown / Buffer)</td><td class="border border-zinc-200 p-2.5">Tabela transacional <code class="font-mono text-xs">app.saida</code></td><td class="border border-zinc-200 p-2.5">Garante atomicidade com o <code class="font-mono text-xs">INSERT</code> da mensagem no PostgreSQL, sem corrida entre sistemas.</td></tr>
+              <tr><td class="border border-zinc-200 p-2.5"><code class="font-mono text-xs">HashRouter</code> (<code class="font-mono text-xs">#/p/ana</code>)</td><td class="border border-zinc-200 p-2.5">React Router v7 Framework Mode (SSR)</td><td class="border border-zinc-200 p-2.5">Permite prévia OpenGraph real ao compartilhar perfil no WhatsApp e SEO local em SP.</td></tr>
+              <tr><td class="border border-zinc-200 p-2.5"><code class="font-mono text-xs">localStorage</code> para estado</td><td class="border border-zinc-200 p-2.5">PostgreSQL Supabase (esquema <code class="font-mono text-xs">api</code>)</td><td class="border border-zinc-200 p-2.5">Marketplace multi-usuário exige consistência transacional, RLS e trava real de pagamento.</td></tr>
+              <tr><td class="border border-zinc-200 p-2.5">Supabase Free em produção</td><td class="border border-zinc-200 p-2.5">Supabase Pro (US$ 25) + Workers (US$ 5)</td><td class="border border-zinc-200 p-2.5">Em DEV local custo é R$ 0; em produção exige PITR, backups diários e réplica independente de Storage.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. REGRAS DE NEGÓCIO -->
+      <section id="s4" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">4 · Regras de Negócio</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Especificação Completa (RN-01 a RN-10)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse border border-zinc-200">
+            <thead class="bg-zinc-100">
+              <tr>
+                <th class="border border-zinc-200 p-2 text-left">ID</th>
+                <th class="border border-zinc-200 p-2 text-left">Regra</th>
+                <th class="border border-zinc-200 p-2 text-left">Critério de Aceite / Enforcement</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 text-zinc-700">
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-01</td><td class="border border-zinc-200 p-2">Profissional: 60 dias grátis no 1º cadastro; depois R$ 25/mês.</td><td class="border border-zinc-200 p-2">CPF (<code class="font-mono text-xs">documento_unico</code>) e <code class="font-mono text-xs">whatsapp_e164</code> únicos impedem 2º trial.</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-02</td><td class="border border-zinc-200 p-2">Empresa PJ: R$ 100/mês desde o Dia 1 (sem gratuidade).</td><td class="border border-zinc-200 p-2"><code class="font-mono text-xs">app.pode_interagir()</code> retorna <code class="font-mono text-xs">false</code> sem período pago ativo.</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-03</td><td class="border border-zinc-200 p-2">Família PF: gratuita, limitada a 5 novos chats em 24h.</td><td class="border border-zinc-200 p-2">Bloqueio na 6ª tentativa de criar <code class="font-mono text-xs">conversa</code> em 24h (anti-PJ disfarçada).</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-04</td><td class="border border-zinc-200 p-2">Sigilo absoluto de telefone, WhatsApp, e-mail e CPF/CNPJ.</td><td class="border border-zinc-200 p-2">Views públicas (<code class="font-mono text-xs">api.*</code>) não acessam <code class="font-mono text-xs">contato_privado</code>.</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-05</td><td class="border border-zinc-200 p-2">Paywall real para profissional expirado.</td><td class="border border-zinc-200 p-2">Retorna apenas contagem de mensagens aguardando; texto retido no banco.</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-06</td><td class="border border-zinc-200 p-2">Sanitizador anti-evasão no chat.</td><td class="border border-zinc-200 p-2">Bloqueia 8+ dígitos, <code class="font-mono text-xs">wa.me</code>, <code class="font-mono text-xs">@</code> e e-mails no Worker e na RPC SQL.</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-07</td><td class="border border-zinc-200 p-2">Ranking "Melhores da Região" por catálogo oficial.</td><td class="border border-zinc-200 p-2">Filtro por <code class="font-mono text-xs">area.zona_macro</code> e <code class="font-mono text-xs">area.id</code> ordenado por selo e nota.</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-08</td><td class="border border-zinc-200 p-2">Avaliações, elogios e Selo de Recomendação.</td><td class="border border-zinc-200 p-2">1 avaliação por <code class="font-mono text-xs">conversa</code>; Selo automático (&ge;3 relatos, média &ge;4,70, doc verificado).</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-09</td><td class="border border-zinc-200 p-2">Segregação de categorias e conferência Coren-SP.</td><td class="border border-zinc-200 p-2">Enfermeiro/Técnico/Auxiliar/Cuidador; <code class="font-mono text-xs">status_verificacao</code> alterado só por <code class="font-mono text-xs">admin</code>.</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-mono font-bold">RN-10</td><td class="border border-zinc-200 p-2">Isenção de vínculo trabalhista (Não-Uber).</td><td class="border border-zinc-200 p-2">Zero escala, zero preço imposto, zero exclusividade; aceite em <code class="font-mono text-xs">termo_aceite</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. AUDITORIA COMPLETA A1-A18 -->
+      <section id="s5" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">5 · Segurança por Desenho</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Auditoria Completa A1–A18 (Aplicada ao Escopo Unificado)</h2>
+        <p class="text-xs text-zinc-600">Mapeamento item a item de todas as vulnerabilidades levantadas na revisão da Edição 2 e como cada uma é fechada na Edição 3:</p>
+        <details open>
+          <summary class="cursor-pointer font-semibold text-sm text-zinc-900">Tabela completa A1 a A18 (clique para recolher/expandir)</summary>
+          <div class="overflow-x-auto mt-3">
+            <table class="w-full text-xs border-collapse border border-zinc-200">
+              <thead class="bg-zinc-100">
+                <tr>
+                  <th class="border border-zinc-200 p-2 text-left w-14">ID</th>
+                  <th class="border border-zinc-200 p-2 text-left">Achado / Risco</th>
+                  <th class="border border-zinc-200 p-2 text-left">Mitigação Fixada na Edição 3</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 text-zinc-700">
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A1</td><td class="border border-zinc-200 p-2">Auto-promoção de <code class="font-mono">role</code> para <code class="font-mono">admin</code> no cadastro/update.</td><td class="border border-zinc-200 p-2">Papel movido para <code class="font-mono">public.papel_pessoa</code> sem permissão de <code class="font-mono">INSERT/UPDATE</code> pelo cliente.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A2</td><td class="border border-zinc-200 p-2">Titular alterar próprio <code class="font-mono">coren_status</code>, <code class="font-mono">nota_media</code>, <code class="font-mono">selo</code> ou <code class="font-mono">trial_ate</code>.</td><td class="border border-zinc-200 p-2">Zero <code class="font-mono">UPDATE</code> direto de cliente em tabelas; status e nota atualizados apenas por <code class="font-mono">admin</code> ou trigger SQL.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A3</td><td class="border border-zinc-200 p-2">Inserir mensagem em conversa alheia ou sem paywall ativo.</td><td class="border border-zinc-200 p-2">RPC <code class="font-mono">api.iniciar_ou_enviar_mensagem</code> valida <code class="font-mono">auth.uid()</code> + participação + <code class="font-mono">app.pode_interagir()</code>.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A4</td><td class="border border-zinc-200 p-2">Empresa PJ criar conta PF gratuita para evitar pagar R$ 100/mês.</td><td class="border border-zinc-200 p-2">Cota rígida de 5 novas conversas em 24h no banco + Turnstile + denúncia/banimento.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A5</td><td class="border border-zinc-200 p-2">Paywall visual apenas com CSS (<code class="font-mono">blur-sm</code>) entregando o texto no JSON.</td><td class="border border-zinc-200 p-2">View <code class="font-mono">api.mensagens_conversa</code> retorna linhas apenas se elegível; caso contrário retorna só contagem.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A6</td><td class="border border-zinc-200 p-2">Filtro anti-telefone no chat rodando só no navegador (fácil de burlar).</td><td class="border border-zinc-200 p-2">Regex executado no endpoint <code class="font-mono">/api/chat/enviar</code> (Worker) e repetido dentro da RPC PostgreSQL.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A7</td><td class="border border-zinc-200 p-2">Funções <code class="font-mono">SECURITY DEFINER</code> no esquema <code class="font-mono">public</code> sem <code class="font-mono">search_path</code>.</td><td class="border border-zinc-200 p-2">Funções em <code class="font-mono">api</code>/<code class="font-mono">app</code> com <code class="font-mono">SET search_path = ''</code>, <code class="font-mono">REVOKE ALL FROM PUBLIC</code> e grant restrito.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A8</td><td class="border border-zinc-200 p-2"><code class="font-mono">FOR SELECT USING (TRUE)</code> expondo colunas privadas pela Data API.</td><td class="border border-zinc-200 p-2">Data API expõe só o esquema <code class="font-mono">api</code> via views <code class="font-mono">security_invoker = true, security_barrier = true</code>.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A9</td><td class="border border-zinc-200 p-2">Avaliações falsas sem interação real ou múltiplas notas do mesmo avaliador.</td><td class="border border-zinc-200 p-2"><code class="font-mono">relato_avaliacao</code> exige FK de <code class="font-mono">conversa</code> participada + <code class="font-mono">UNIQUE(conversa_id, avaliador_id)</code> + retirada auditada (<code class="font-mono">CL-17</code>).</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A10</td><td class="border border-zinc-200 p-2">Assinatura única (<code class="font-mono">UNIQUE profile_id</code>) sem histórico nem idempotência de webhook.</td><td class="border border-zinc-200 p-2">Separação <code class="font-mono">assinatura → periodo → cobranca → pagamento → estorno</code> + <code class="font-mono">app.evento_provedor</code>.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A11</td><td class="border border-zinc-200 p-2">Corrida/falha parcial entre webhook do app, n8n e Redis no envio de alerta.</td><td class="border border-zinc-200 p-2">Outbox transacional <code class="font-mono">app.saida</code> gravada na mesma transação SQL e consumida pelo Cron do Worker.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A12</td><td class="border border-zinc-200 p-2">Dependência de API não oficial / servidor VPS frágil para WhatsApp.</td><td class="border border-zinc-200 p-2">Adaptador HTTP desacoplado no Worker permitindo Meta Cloud API oficial ou Z-API sem alterar banco/UI.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A13</td><td class="border border-zinc-200 p-2"><code class="font-mono">HashRouter</code> quebrando prévia OpenGraph de perfis compartilhados no WhatsApp.</td><td class="border border-zinc-200 p-2">React Router v7 Framework Mode (SSR) no Cloudflare Worker respondendo <code class="font-mono">/p/:slug</code> na borda.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A14</td><td class="border border-zinc-200 p-2">Divergência entre <code class="font-mono">SpZone</code> e bairros digitados em texto livre.</td><td class="border border-zinc-200 p-2">Catálogo oficial <code class="font-mono">public.area</code> (município/distrito/zona macro) + tipos gerados do banco.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A15</td><td class="border border-zinc-200 p-2">Chaves de serviço ou IA presentes em variáveis <code class="font-mono">VITE_*</code> no cliente.</td><td class="border border-zinc-200 p-2">Segredos vivem exclusivamente nos <em>secrets</em> do Cloudflare Worker; navegador recebe só <code class="font-mono">ANON_KEY</code>.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A16</td><td class="border border-zinc-200 p-2">Plano gratuito em produção sem PITR e Storage excluído do backup lógico.</td><td class="border border-zinc-200 p-2">Supabase Pro obrigatório antes de dados reais + cópia independente do bucket <code class="font-mono">evidencias</code>.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A17</td><td class="border border-zinc-200 p-2">Envio de texto livre ou dados de saúde/documentos para provedores externos de IA.</td><td class="border border-zinc-200 p-2">IA fica fora do caminho crítico de produção no MVP; sanitização feita por regex determinístico.</td></tr>
+                <tr><td class="border border-zinc-200 p-2 font-mono font-bold">A18</td><td class="border border-zinc-200 p-2">Colar SQL manualmente no painel sem ordem nem compatibilidade de versão.</td><td class="border border-zinc-200 p-2">Migrações versionadas em <code class="font-mono">supabase/migrations/</code> no padrão expandir → transicionar → contrair.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- 6. CONTRATO SQL COMPLETO -->
+      <section id="s6" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">6 · Banco de Dados</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Contrato SQL Completo (`api`, `public`, `app`, RPCs e RLS)</h2>
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 text-xs text-amber-900 rounded">
+          <strong>Status CMF:</strong> Especificação proposta para divisão em migrações ordenadas (<code class="font-mono">M001..M013</code>). Requer validação via <code class="font-mono">supabase test db</code> e detector <code class="font-mono">tabela_aberta.sql</code>.
+        </div>
+
+        <div class="rounded-lg overflow-hidden border border-zinc-800 bg-zinc-900">
+          <div class="px-4 py-2.5 bg-zinc-800 flex items-center justify-between text-xs text-zinc-300 font-mono">
+            <span>supabase/migrations/0001_carelink_unified.sql</span>
+            <button id="copySqlBtn" type="button" class="no-print px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-500 text-white font-sans font-bold cursor-pointer">Copiar SQL</button>
+          </div>
+          <pre id="sqlCode" class="p-4 text-xs font-mono text-zinc-100 overflow-x-auto leading-relaxed">CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+CREATE SCHEMA IF NOT EXISTS app;
+CREATE SCHEMA IF NOT EXISTS api;
+
+-- 1. CATÁLOGOS E IDENTIDADE
+CREATE TABLE public.area (
+  id TEXT PRIMARY KEY,
+  municipio TEXT NOT NULL,
+  zona_macro TEXT NOT NULL CHECK (zona_macro IN (
+    'zona_sul','zona_oeste','zona_leste','zona_norte','centro','abc','campinas','baixada_santista'
+  )),
+  nome_exibicao TEXT NOT NULL
+);
+
+CREATE TABLE public.pessoa (
+  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  nome_exibicao TEXT NOT NULL,
+  avatar_url TEXT,
+  ativo BOOLEAN NOT NULL DEFAULT TRUE,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE public.papel_pessoa (
+  pessoa_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  papel TEXT NOT NULL CHECK (papel IN ('professional','company_pj','family_pf','admin')),
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (pessoa_id, papel)
+);
+
+CREATE TABLE public.contato_privado (
+  pessoa_id UUID PRIMARY KEY REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  documento_unico TEXT UNIQUE NOT NULL,
+  whatsapp_e164 TEXT UNIQUE NOT NULL,
+  email TEXT,
+  atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE public.termo_aceite (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  pessoa_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  versao_termo TEXT NOT NULL,
+  aceito_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 2. PERFIL, ÁREAS E CREDENCIAL
+CREATE TABLE public.perfil_profissional (
+  pessoa_id UUID PRIMARY KEY REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  slug TEXT UNIQUE NOT NULL,
+  categoria TEXT NOT NULL CHECK (categoria IN ('enfermeiro','tecnico','auxiliar','cuidador')),
+  especialidades TEXT[] NOT NULL DEFAULT '{}',
+  bio TEXT NOT NULL DEFAULT '',
+  publicado BOOLEAN NOT NULL DEFAULT TRUE,
+  nota_media NUMERIC(3,2) NOT NULL DEFAULT 0.00,
+  total_avaliacoes INTEGER NOT NULL DEFAULT 0,
+  selo_recomendacao BOOLEAN NOT NULL DEFAULT FALSE,
+  trial_ate TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '60 days')
+);
+
+CREATE TABLE public.perfil_area (
+  pessoa_id UUID NOT NULL REFERENCES public.perfil_profissional(pessoa_id) ON DELETE CASCADE,
+  area_id TEXT NOT NULL REFERENCES public.area(id),
+  PRIMARY KEY (pessoa_id, area_id)
+);
+
+CREATE TABLE public.credencial (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  pessoa_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  coren_numero TEXT,
+  coren_uf TEXT DEFAULT 'SP',
+  status_verificacao TEXT NOT NULL DEFAULT 'pending'
+    CHECK (status_verificacao IN ('pending','verified','rejected','not_applicable')),
+  evidencia_path TEXT,
+  verificado_em TIMESTAMPTZ
+);
+
+-- 3. ASSINATURAS, PERÍODOS E IDEMPOTÊNCIA (A10)
+CREATE TABLE public.assinatura (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  pessoa_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  oferta TEXT NOT NULL CHECK (oferta IN ('pro_25','pj_100')),
+  status TEXT NOT NULL CHECK (status IN ('trialing','active','past_due','canceled')),
+  provedor_cliente_id TEXT,
+  atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE public.periodo (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  assinatura_id UUID NOT NULL REFERENCES public.assinatura(id) ON DELETE CASCADE,
+  inicio TIMESTAMPTZ NOT NULL,
+  fim TIMESTAMPTZ NOT NULL
+);
+
+CREATE TABLE public.cobranca (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  assinatura_id UUID NOT NULL REFERENCES public.assinatura(id) ON DELETE CASCADE,
+  valor_centavos INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','paid','failed','refunded')),
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE app.evento_provedor (
+  provedor TEXT NOT NULL,
+  evento_id TEXT NOT NULL,
+  processado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (provedor, evento_id)
+);
+
+-- 4. CHAT, AVALIAÇÕES, AUDITORIA E OUTBOX (SEM N8N)
+CREATE TABLE public.conversa (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  contratante_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  profissional_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  criada_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  ultima_mensagem_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (contratante_id, profissional_id)
+);
+
+CREATE TABLE public.mensagem (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  conversa_id UUID NOT NULL REFERENCES public.conversa(id) ON DELETE CASCADE,
+  remetente_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  conteudo TEXT NOT NULL,
+  criada_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE public.relato_avaliacao (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  conversa_id UUID NOT NULL REFERENCES public.conversa(id) ON DELETE CASCADE,
+  avaliador_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  profissional_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  estrelas INTEGER NOT NULL CHECK (estrelas BETWEEN 1 AND 5),
+  comentario TEXT NOT NULL,
+  retirado_em TIMESTAMPTZ,
+  motivo_retirada TEXT,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (conversa_id, avaliador_id)
+);
+
+CREATE TABLE app.saida (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  tipo TEXT NOT NULL CHECK (tipo IN ('chat_whatsapp','trial_aviso')),
+  destinatario_id UUID NOT NULL REFERENCES public.pessoa(id) ON DELETE CASCADE,
+  conversa_id UUID,
+  payload JSONB NOT NULL,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  processado_em TIMESTAMPTZ,
+  tentativas INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE app.auditoria_operacao (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  ator_id UUID,
+  acao TEXT NOT NULL,
+  alvo_id UUID,
+  detalhe JSONB,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 5. FUNÇÕES INTERNAS E TRIGGERS (A2, A7)
+CREATE OR REPLACE FUNCTION app.pode_interagir(p_uid UUID, p_nova_conversa BOOLEAN DEFAULT FALSE)
+RETURNS BOOLEAN
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_papel TEXT;
+  v_chats_24h INTEGER;
+BEGIN
+  SELECT papel INTO v_papel FROM public.papel_pessoa WHERE pessoa_id = p_uid LIMIT 1;
+  IF v_papel = 'admin' THEN RETURN TRUE;
+  ELSIF v_papel = 'family_pf' THEN
+    IF NOT p_nova_conversa THEN RETURN TRUE; END IF;
+    SELECT COUNT(*) INTO v_chats_24h FROM public.conversa
+    WHERE contratante_id = p_uid AND criada_em &gt;= NOW() - INTERVAL '24 hours';
+    RETURN v_chats_24h &lt; 5;
+  ELSIF v_papel = 'company_pj' THEN
+    RETURN EXISTS (
+      SELECT 1 FROM public.assinatura a JOIN public.periodo per ON per.assinatura_id = a.id
+      WHERE a.pessoa_id = p_uid AND a.status = 'active' AND per.fim &gt; NOW()
+    );
+  ELSIF v_papel = 'professional' THEN
+    RETURN EXISTS (SELECT 1 FROM public.perfil_profissional pp WHERE pp.pessoa_id = p_uid AND pp.trial_ate &gt; NOW())
+      OR EXISTS (
+        SELECT 1 FROM public.assinatura a JOIN public.periodo per ON per.assinatura_id = a.id
+        WHERE a.pessoa_id = p_uid AND a.status = 'active' AND per.fim &gt; NOW()
+      );
+  END IF;
+  RETURN FALSE;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION app.recalcular_reputacao()
+RETURNS TRIGGER
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_avg NUMERIC(3,2);
+  v_count INTEGER;
+  v_cred_ok BOOLEAN;
+BEGIN
+  SELECT COALESCE(AVG(estrelas), 0), COUNT(*) INTO v_avg, v_count
+  FROM public.relato_avaliacao
+  WHERE profissional_id = NEW.profissional_id AND retirado_em IS NULL;
+
+  SELECT EXISTS (
+    SELECT 1 FROM public.credencial c
+    WHERE c.pessoa_id = NEW.profissional_id AND c.status_verificacao IN ('verified','not_applicable')
+  ) INTO v_cred_ok;
+
+  UPDATE public.perfil_profissional
+  SET nota_media = v_avg,
+      total_avaliacoes = v_count,
+      selo_recomendacao = (v_count &gt;= 3 AND v_avg &gt;= 4.70 AND v_cred_ok)
+  WHERE pessoa_id = NEW.profissional_id;
+
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_reputacao
+AFTER INSERT OR UPDATE ON public.relato_avaliacao
+FOR EACH ROW EXECUTE FUNCTION app.recalcular_reputacao();
+
+-- 6. RPCS DO ESQUEMA `api` (ÚNICAS MUTAÇÕES PERMITIDAS)
+CREATE OR REPLACE FUNCTION api.iniciar_ou_enviar_mensagem(p_profissional_id UUID, p_conteudo TEXT)
+RETURNS UUID
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_uid UUID := auth.uid();
+  v_conv_id UUID;
+  v_dest_id UUID;
+  v_cooldown BOOLEAN;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado'; END IF;
+  IF p_conteudo ~* '(\d[\s\-\.]*){8,}|wa\.me|whatsapp|@[a-z0-9_\.]+|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}' THEN
+    RAISE EXCEPTION 'contato_externo_proibido';
+  END IF;
+
+  SELECT id INTO v_conv_id FROM public.conversa
+  WHERE (contratante_id = v_uid AND profissional_id = p_profissional_id)
+     OR (contratante_id = p_profissional_id AND profissional_id = v_uid)
+  LIMIT 1;
+
+  IF v_conv_id IS NULL THEN
+    IF NOT app.pode_interagir(v_uid, TRUE) THEN RAISE EXCEPTION 'assinatura_ou_cota_invalida'; END IF;
+    INSERT INTO public.conversa (contratante_id, profissional_id)
+    VALUES (v_uid, p_profissional_id) RETURNING id INTO v_conv_id;
+  ELSE
+    IF NOT app.pode_interagir(v_uid, FALSE) THEN RAISE EXCEPTION 'assinatura_inativa'; END IF;
+  END IF;
+
+  INSERT INTO public.mensagem (conversa_id, remetente_id, conteudo)
+  VALUES (v_conv_id, v_uid, TRIM(p_conteudo));
+
+  UPDATE public.conversa SET ultima_mensagem_em = NOW() WHERE id = v_conv_id;
+
+  SELECT CASE WHEN contratante_id = v_uid THEN profissional_id ELSE contratante_id END
+  INTO v_dest_id FROM public.conversa WHERE id = v_conv_id;
+
+  SELECT EXISTS (
+    SELECT 1 FROM app.saida s
+    WHERE s.conversa_id = v_conv_id AND s.destinatario_id = v_dest_id
+      AND s.criado_em &gt;= NOW() - INTERVAL '5 minutes'
+  ) INTO v_cooldown;
+
+  IF NOT v_cooldown THEN
+    INSERT INTO app.saida (tipo, destinatario_id, conversa_id, payload)
+    VALUES ('chat_whatsapp', v_dest_id, v_conv_id, jsonb_build_object('conversa_id', v_conv_id));
+  END IF;
+
+  RETURN v_conv_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION api.registrar_avaliacao(p_conversa_id UUID, p_estrelas INTEGER, p_comentario TEXT)
+RETURNS UUID
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_uid UUID := auth.uid();
+  v_prof_id UUID;
+  v_id UUID;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado'; END IF;
+  SELECT profissional_id INTO v_prof_id FROM public.conversa
+  WHERE id = p_conversa_id AND contratante_id = v_uid;
+  IF v_prof_id IS NULL THEN RAISE EXCEPTION 'conversa_invalida'; END IF;
+
+  INSERT INTO public.relato_avaliacao (conversa_id, avaliador_id, profissional_id, estrelas, comentario)
+  VALUES (p_conversa_id, v_uid, v_prof_id, p_estrelas, TRIM(p_comentario))
+  RETURNING id INTO v_id;
+
+  RETURN v_id;
+END;
+$$;
+
+-- Fatia CL-17: retirada auditada pelo autor/admin sem apagar histórico nem afetar demais relatos
+CREATE OR REPLACE FUNCTION api.retirar_avaliacao(p_avaliacao_id UUID, p_motivo TEXT)
+RETURNS BOOLEAN
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_uid UUID := auth.uid();
+  v_eh_admin BOOLEAN;
+BEGIN
+  SELECT EXISTS (SELECT 1 FROM public.papel_pessoa WHERE pessoa_id = v_uid AND papel = 'admin') INTO v_eh_admin;
+  UPDATE public.relato_avaliacao
+  SET retirado_em = NOW(), motivo_retirada = TRIM(p_motivo)
+  WHERE id = p_avaliacao_id AND retirado_em IS NULL AND (avaliador_id = v_uid OR v_eh_admin);
+  IF NOT FOUND THEN RAISE EXCEPTION 'nao_autorizado_ou_ja_retirado'; END IF;
+
+  INSERT INTO app.auditoria_operacao (ator_id, acao, alvo_id, detalhe)
+  VALUES (v_uid, 'retirar_avaliacao', p_avaliacao_id, jsonb_build_object('motivo', p_motivo));
+  RETURN TRUE;
+END;
+$$;
+
+-- 7. VIEWS PÚBLICAS E AUTENTICADAS NO ESQUEMA `api`
+CREATE OR REPLACE VIEW api.vitrine_profissionais
+WITH (security_invoker = true, security_barrier = true) AS
+SELECT
+  p.id, p.nome_exibicao, p.avatar_url, pp.slug, pp.categoria,
+  pp.especialidades, pp.bio, pp.nota_media, pp.total_avaliacoes, pp.selo_recomendacao,
+  EXISTS (SELECT 1 FROM public.credencial c WHERE c.pessoa_id = p.id AND c.status_verificacao = 'verified') AS coren_verificado,
+  pa.area_id, ar.zona_macro, ar.nome_exibicao AS area_nome
+FROM public.pessoa p
+JOIN public.perfil_profissional pp ON pp.pessoa_id = p.id
+JOIN public.perfil_area pa ON pa.pessoa_id = p.id
+JOIN public.area ar ON ar.id = pa.area_id
+WHERE p.ativo = TRUE AND pp.publicado = TRUE AND app.pode_interagir(p.id, FALSE);
+
+CREATE OR REPLACE VIEW api.relato_publico
+WITH (security_invoker = true, security_barrier = true) AS
+SELECT r.id, r.profissional_id, r.estrelas, r.comentario, r.criado_em
+FROM public.relato_avaliacao r
+WHERE r.retirado_em IS NULL;
+
+-- 8. RLS + REVOKE / GRANT EXPLÍCITOS
+ALTER TABLE public.pessoa ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.papel_pessoa ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.contato_privado ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.perfil_profissional ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.credencial ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.assinatura ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.conversa ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.mensagem ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.relato_avaliacao ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "contato_so_dono" ON public.contato_privado FOR SELECT USING (auth.uid() = pessoa_id);
+CREATE POLICY "conversa_so_participantes" ON public.conversa FOR SELECT USING (auth.uid() IN (contratante_id, profissional_id));
+CREATE POLICY "mensagem_so_participantes_elegiveis" ON public.mensagem FOR SELECT USING (
+  app.pode_interagir(auth.uid(), FALSE)
+  AND EXISTS (SELECT 1 FROM public.conversa c WHERE c.id = conversa_id AND auth.uid() IN (c.contratante_id, c.profissional_id))
+);
+
+REVOKE ALL ON FUNCTION api.iniciar_ou_enviar_mensagem(UUID, TEXT) FROM PUBLIC;
+REVOKE ALL ON FUNCTION api.registrar_avaliacao(UUID, INTEGER, TEXT) FROM PUBLIC;
+REVOKE ALL ON FUNCTION api.retirar_avaliacao(UUID, TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION api.iniciar_ou_enviar_mensagem(UUID, TEXT) TO authenticated;
+GRANT EXECUTE ON FUNCTION api.registrar_avaliacao(UUID, INTEGER, TEXT) TO authenticated;
+GRANT EXECUTE ON FUNCTION api.retirar_avaliacao(UUID, TEXT) TO authenticated;</pre>
+        </div>
+      </section>
+
+      <!-- 7. MATRIZ DE ACESSO -->
+      <section id="s7" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">7 · Controle de Acesso</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Matriz de Acesso (Identidade Efetiva × Operação)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse border border-zinc-200">
+            <thead class="bg-zinc-100">
+              <tr>
+                <th class="border border-zinc-200 p-2 text-left">Identidade</th>
+                <th class="border border-zinc-200 p-2">Vitrine / SSR</th>
+                <th class="border border-zinc-200 p-2"><code class="font-mono">contato_privado</code> alheio</th>
+                <th class="border border-zinc-200 p-2">Iniciar Chat</th>
+                <th class="border border-zinc-200 p-2">Ler Mensagens</th>
+                <th class="border border-zinc-200 p-2">Avaliar / Retirar</th>
+                <th class="border border-zinc-200 p-2">Aprovar Coren</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 text-center">
+              <tr><td class="border border-zinc-200 p-2 text-left font-semibold">Visitante (anon)</td><td>✔ pública</td><td>✖ negado</td><td>✖</td><td>✖</td><td>✖</td><td>✖</td></tr>
+              <tr><td class="border border-zinc-200 p-2 text-left font-semibold">Profissional Trial/Ativo</td><td>✔</td><td>✖ só próprio</td><td>✖ (responde)</td><td>✔ próprias</td><td>✖ avaliar</td><td>✖</td></tr>
+              <tr><td class="border border-zinc-200 p-2 text-left font-semibold">Profissional Expirado</td><td>✖ sai do topo</td><td>✖ só próprio</td><td>✖</td><td>✖ só contagem</td><td>✖</td><td>✖</td></tr>
+              <tr><td class="border border-zinc-200 p-2 text-left font-semibold">Empresa PJ Ativa (R$ 100)</td><td>✔</td><td>✖ negado</td><td>✔ ilimitado</td><td>✔ próprias</td><td>✔ própria conversa</td><td>✖</td></tr>
+              <tr><td class="border border-zinc-200 p-2 text-left font-semibold">Empresa PJ Inadimplente</td><td>✔ resumo</td><td>✖ negado</td><td>✖ paywall</td><td>✖ bloqueado</td><td>✖</td><td>✖</td></tr>
+              <tr><td class="border border-zinc-200 p-2 text-left font-semibold">Família PF Grátis</td><td>✔</td><td>✖ negado</td><td>✔ máx. 5/24h</td><td>✔ próprias</td><td>✔ própria conversa</td><td>✖</td></tr>
+              <tr><td class="border border-zinc-200 p-2 text-left font-semibold">Admin J. Stracci</td><td>✔</td><td>✔ (auditado)</td><td>—</td><td>— (moderação)</td><td>✔ retirar relato</td><td>✔</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. FRONTEND SSR & FEATURE SLICES -->
+      <section id="s8" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">8 · Frontend Modular</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">React 19 + React Router v7 (SSR) + Feature Slices</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-lg overflow-hidden border border-zinc-800 bg-zinc-900">
+            <div class="px-3 py-2 bg-zinc-800 text-xs font-mono text-zinc-300">Estrutura de Pastas (Padrão J. Stracci)</div>
+            <pre class="p-3.5 text-xs font-mono text-zinc-100 overflow-x-auto leading-relaxed">app/
+├── routes.ts                 # SSR: /, /explorar, /p/:slug, /chat/:id, /planos
+├── root.tsx                  # ToastContext + Session (sem lógica de negócio)
+├── worker.ts                 # 4 entradas: SSR, /api/*, /webhooks/*, scheduled()
+├── components/common/        # Button, Card, StarRating, SeloBadge, PaywallModal
+├── features/
+│   ├── onboarding/           # Profissional (60d), PJ (R$ 100), PF + Turnstile
+│   ├── directory/            # Catálogo `area` + "Melhores da Região"
+│   ├── profile/              # SSR /p/:slug + upload privado Coren
+│   ├── chat/                 # Sala blindada + contagem de msgs retidas
+│   ├── reviews/              # Avaliação 1–5 + progresso Selo + retirada
+│   └── billing/              # Checkout PIX/Cartão + status plano
+└── server/                   # Exclusivo Cloudflare Worker (nunca no browser)
+    ├── sanitizer.server.ts
+    ├── whatsapp.server.ts
+    └── payment.server.ts</pre>
+          </div>
+
+          <div class="rounded-lg overflow-hidden border border-zinc-800 bg-zinc-900">
+            <div class="px-3 py-2 bg-zinc-800 text-xs font-mono text-zinc-300">Contratos TypeScript (`app/types.ts`)</div>
+            <pre class="p-3.5 text-xs font-mono text-zinc-100 overflow-x-auto leading-relaxed">export type UserRole = 'professional' | 'company_pj' | 'family_pf' | 'admin';
+export type ProfCategory = 'enfermeiro' | 'tecnico' | 'auxiliar' | 'cuidador';
+export type ZonaMacro = 'zona_sul' | 'zona_oeste' | 'zona_leste' | 'zona_norte' | 'centro' | 'abc' | 'campinas' | 'baixada_santista';
+
+export interface PublicProfessional {
+  id: string;
+  nomeExibicao: string;
+  slug: string;
+  categoria: ProfCategory;
+  corenVerificado: boolean;
+  areaNome: string;
+  zonaMacro: ZonaMacro;
+  especialidades: string[];
+  notaMedia: number;
+  totalAvaliacoes: number;
+  seloRecomendacao: boolean;
+}
+
+export interface ChatLockSummary {
+  locked: boolean;
+  pendingCount: number; // usado quando trial/assinatura expira
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FLUXOS CRÍTICOS -->
+      <section id="s9" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">9 · Fluxos de Execução</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Sequências Críticas (Sem n8n, Sem Polling na UI)</h2>
+        <ol class="list-decimal pl-5 text-sm text-zinc-700 space-y-2.5">
+          <li><strong>Prévia SSR (<code class="font-mono text-xs">/p/:slug</code>):</strong> Ao compartilhar link no WhatsApp, o Cloudflare Worker consulta <code class="font-mono text-xs">api.vitrine_profissionais</code> + <code class="font-mono text-xs">api.relato_publico</code> e entrega meta tags OpenGraph sem vazar contato privado.</li>
+          <li><strong>Mensagem + Outbox WhatsApp:</strong> <code class="font-mono text-xs">POST /api/chat/enviar</code> → <code class="font-mono text-xs">sanitizer.server.ts</code> → RPC <code class="font-mono text-xs">api.iniciar_ou_enviar_mensagem</code> → grava mensagem + evento em <code class="font-mono text-xs">app.saida</code> (cooldown 5 min) → Cron de 1 min do Worker envia aviso HTTP direto para o WhatsApp.</li>
+          <li><strong>Webhook Pagamento Idempotente:</strong> <code class="font-mono text-xs">POST /webhooks/pagamento</code> valida assinatura HMAC → registra <code class="font-mono text-xs">app.evento_provedor</code> → atualiza <code class="font-mono text-xs">assinatura</code> e <code class="font-mono text-xs">periodo</code> → libera imediatamente acesso às mensagens.</li>
+          <li><strong>Curadoria Coren (<code class="font-mono text-xs">evidencias</code>):</strong> Upload privado para Storage → Admin gera URL assinada temporária → confere Coren-SP/SIGEN → marca <code class="font-mono text-xs">verified</code>.</li>
+        </ol>
+      </section>
+
+      <!-- 10. CONTROLES CMF 3.1.0 E QA -->
+      <section id="s10" class="doc-sec bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">10 · CMF 3.1.0 &amp; QA</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-zinc-200 pb-2">Controles Obrigatórios, Provas e Migrações</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse border border-zinc-200">
+            <thead class="bg-zinc-100">
+              <tr>
+                <th class="border border-zinc-200 p-2 text-left">Controle</th>
+                <th class="border border-zinc-200 p-2 text-left">Prova Exigida no Repositório</th>
+                <th class="border border-zinc-200 p-2 text-left">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 text-zinc-700">
+              <tr><td class="border border-zinc-200 p-2 font-semibold">Detector de tabela aberta</td><td class="border border-zinc-200 p-2"><code class="font-mono text-xs">tabela_aberta.sql</code> acusando 0 tabelas expostas sem RLS ou funções definer em <code class="font-mono text-xs">public</code>.</td><td class="border border-zinc-200 p-2 font-bold text-amber-700">A implementar</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-semibold">Testes da Matriz de Acesso</td><td class="border border-zinc-200 p-2"><code class="font-mono text-xs">supabase test db</code> (pgTAP) testando todas as 7 identidades da Seção 7, inclusive recusa na 6ª conversa PF.</td><td class="border border-zinc-200 p-2 font-bold text-amber-700">A implementar</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-semibold">Fatia inicial (<code class="font-mono text-xs">CL-17</code>)</td><td class="border border-zinc-200 p-2"><code class="font-mono text-xs">api.retirar_avaliacao</code> + Playwright em <code class="font-mono text-xs">/p/:slug</code> + ensaio de restauração de dump + log externo.</td><td class="border border-zinc-200 p-2 font-bold text-amber-700">A implementar</td></tr>
+              <tr><td class="border border-zinc-200 p-2 font-semibold">Proteção de ambiente</td><td class="border border-zinc-200 p-2"><code class="font-mono text-xs">guard-destino.sh</code> bloqueando escrita fora de local/DEV com código de saída 2.</td><td class="border border-zinc-200 p-2 font-bold text-amber-700">A implementar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 11. DECISÕES PENDENTES -->
+      <section id="s11" class="doc-sec bg-amber-50 border border-amber-200 rounded-lg p-6 space-y-3 print-avoid">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800">11 · Pendências (Responsável: Christian)</div>
+        <h2 class="text-xl font-bold text-zinc-900 border-b border-amber-200 pb-2">Decisões Humanas para Destravar Desenvolvimento e Produção</h2>
+        <ul class="list-disc pl-5 text-sm text-zinc-800 space-y-1.5">
+          <li><strong>D1 (Início local, R$ 0):</strong> Autorizar instalação de Node, Supabase CLI e Docker/contêineres + abertura do repositório privado.</li>
+          <li><strong>D2 (Integrações):</strong> Escolher gateway de pagamento recorrente (Asaas, Mercado Pago ou Stripe) e API HTTP de WhatsApp (Meta oficial ou Z-API).</li>
+          <li><strong>D3 (Curadoria):</strong> Definir critério de verificação para categoria <em>Cuidador</em> (sem Coren) vs. <em>Enfermagem</em> (Coren-SP/SIGEN).</li>
+          <li><strong>D4 (Jurídico):</strong> Validação final dos Termos de Uso (diretório SaaS sem vínculo CLT) e política LGPD/moderação.</li>
+          <li><strong>D5 (Produção):</strong> Autorizar contas Cloudflare Workers (US$ 5/mês) + Supabase Pro (US$ 25/mês) e confirmar RPO/RTO alvo.</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var search = document.getElementById('docSearch');
+      var secs = Array.prototype.slice.call(document.querySelectorAll('.doc-sec'));
+      if (search) {
+        search.addEventListener('input', function () {
+          var q = (search.value || '').trim().toLowerCase();
+          secs.forEach(function (s) {
+            s.style.display = (!q || s.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+          });
+        });
+      }
+
+      var mobileBtn = document.getElementById('mobileTocBtn');
+      var sidebar = document.getElementById('sidebar');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-14');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-40');
+          sidebar.classList.toggle('w-72');
+          sidebar.classList.toggle('shadow-xl');
+        });
+      }
+
+      var toggleBtn = document.getElementById('toggleDetailsBtn');
+      if (toggleBtn) {
+        var opened = true;
+        toggleBtn.addEventListener('click', function () {
+          opened = !opened;
+          document.querySelectorAll('details').forEach(function (d) { d.open = opened; });
+          toggleBtn.textContent = opened ? 'Fechar todos detalhes' : 'Abrir todos detalhes';
+        });
+      }
+
+      var copyBtn = document.getElementById('copySqlBtn');
+      var sqlCode = document.getElementById('sqlCode');
+      if (copyBtn && sqlCode && navigator.clipboard) {
+        copyBtn.addEventListener('click', function () {
+          navigator.clipboard.writeText(sqlCode.textContent).then(function () {
+            var old = copyBtn.textContent;
+            copyBtn.textContent = 'SQL Copiado!';
+            setTimeout(function () { copyBtn.textContent = old; }, 1600);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
