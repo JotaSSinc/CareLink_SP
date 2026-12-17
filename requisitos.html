@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLink SP · Requisitos Funcionais (REQ-01 a REQ-11) — J. Stracci</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="doc-paper antialiased selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- NAVBAR CENTRAL -->
+  <header class="no-print sticky top-0 z-50 glass border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" class="flex items-center gap-2 font-display font-extrabold text-zinc-900 text-base truncate">
+          <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs font-black shrink-0">CL</span>
+          <span>CareLink SP</span>
+        </a>
+        <span class="hidden sm:inline-block text-xs text-zinc-500 border-l border-zinc-200 pl-2.5">
+          Requisitos Funcionais (Padrão iFood + Cloud)
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-2 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">← 01. Visão Geral</a>
+        <a href="./requisitos.html" class="px-3 py-1.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">02. Requisitos Funcionais</a>
+        <a href="./arquitetura.html" class="px-3 py-1.5 rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">03. Arquitetura Cloud</a>
+        <a href="https://cmf-materiais.pages.dev/framework/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md text-zinc-600 hover:bg-zinc-100 transition">CMF 3.1.0 ↗</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobileTocBtn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-md border border-zinc-300 bg-white text-xs font-semibold">☰ Sumário</button>
+        <button onclick="window.print()" type="button" class="px-3 py-1.5 rounded-md bg-zinc-900 text-white text-xs font-semibold hover:bg-teal-700 transition cursor-pointer">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+    <!-- SIDEBAR SUMÁRIO -->
+    <aside id="sidebar" class="no-print hidden lg:block lg:col-span-3 border-r border-zinc-200 bg-zinc-50/70 p-5 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto space-y-4">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Buscar Requisito</div>
+        <input id="reqSearch" type="search" placeholder="Ex.: CPF, slug, WhatsApp, Selo, NFSe..."
+               class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600" />
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+        <button type="button" data-status="all" class="status-filter px-2.5 py-1 rounded bg-zinc-900 text-white cursor-pointer">Todos (11)</button>
+        <button type="button" data-status="detalhado" class="status-filter px-2.5 py-1 rounded bg-white border border-zinc-300 text-emerald-800 cursor-pointer">Detalhados (5)</button>
+        <button type="button" data-status="pendente" class="status-filter px-2.5 py-1 rounded bg-white border border-zinc-300 text-amber-800 cursor-pointer">A Detalhar (6)</button>
+      </div>
+
+      <nav class="space-y-0.5 text-xs">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 pt-2 pb-1">Nível Atômico Concluído</div>
+        <a href="#req-01" class="toc-link">REQ-01 · Auth &amp; Onboarding</a>
+        <a href="#req-02" class="toc-link">REQ-02 · Áreas, Tags &amp; Slug</a>
+        <a href="#req-03" class="toc-link">REQ-03 · Vitrine, Ranking &amp; SSR</a>
+        <a href="#req-04" class="toc-link">REQ-04 · Chat Blindado &amp; PF 5/24h</a>
+        <a href="#req-05" class="toc-link">REQ-05 · Outbox WhatsApp</a>
+
+        <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 pt-3 pb-1">Próximos a Detalhar</div>
+        <a href="#req-06" class="toc-link">REQ-06 · Avaliações, Selo &amp; Contestação</a>
+        <a href="#req-07" class="toc-link">REQ-07 · Coren-SP &amp; Cuidador</a>
+        <a href="#req-08" class="toc-link">REQ-08 · Billing, Carência &amp; NFSe</a>
+        <a href="#req-09" class="toc-link">REQ-09 · Denúncias &amp; Anti-Fraude</a>
+        <a href="#req-10" class="toc-link">REQ-10 · LGPD &amp; Retenção</a>
+        <a href="#req-11" class="toc-link">REQ-11 · Admin, Flags &amp; Backups</a>
+      </nav>
+
+      <div class="pt-4 border-t border-zinc-200 flex flex-col gap-2">
+        <button id="toggleDetailsBtn" type="button" class="w-full px-3 py-1.5 rounded-md border border-zinc-300 bg-white text-xs font-semibold hover:bg-zinc-100 cursor-pointer">
+          Abrir todos os contratos técnicos
+        </button>
+        <a href="./index.html" class="w-full text-center px-3 py-1.5 rounded-md bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700">
+          ← Voltar à Base Central
+        </a>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="lg:col-span-9 p-5 sm:p-8 lg:p-10 space-y-8 min-w-0">
+
+      <!-- CABEÇALHO E PROGRESSO -->
+      <header class="bg-white border border-zinc-200 rounded-lg p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">5/11 em Nível Atômico (45%)</span>
+            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">6/11 em Escopo Inicial</span>
+            <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800">Referência UX/Ops: iFood · Cloud Sem n8n</span>
+          </div>
+          <span class="text-xs text-zinc-500">Atualizado em 17/12/2026</span>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-900">
+          Caderno Completo de Requisitos Funcionais — CareLink SP
+        </h1>
+        <p class="text-sm text-zinc-600 leading-relaxed">
+          Consolidação mestre de todos os requisitos do produto. Os blocos <strong>REQ-01 a REQ-05</strong> já estão detalhados no menor nível técnico (campos, regex, SQL, RPCs, templates e testes Dado/Quando/Então). Os blocos <strong>REQ-06 a REQ-11</strong> reúnem o escopo definido na arquitetura e indicam exatamente o que falta detalhar na próxima rodada.
+        </p>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold text-zinc-600 mb-1">
+            <span>Progresso de Detalhamento Atômico</span>
+            <span>5 de 11 concluídos</span>
+          </div>
+          <div class="w-full h-2.5 bg-zinc-100 rounded-full overflow-hidden border border-zinc-200">
+            <div class="h-full bg-emerald-600" style="width:45%"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============================================================== -->
+      <!-- BLOCO A: DETALHADOS EM NÍVEL ATÔMICO (REQ-01 A REQ-05)         -->
+      <!-- ============================================================== -->
+      <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+        Bloco A · Requisitos Detalhados em Nível Atômico (Prontos para Execução)
+      </div>
+
+      <!-- REQ-01 -->
+      <section id="req-01" data-status="detalhado" class="req-card bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">REQ-01 · 1/11</span>
+            <h2 class="text-xl font-bold text-zinc-900">Autenticação, Onboarding Sem Fricção e Identidade</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">Detalhado (Atômico)</span>
+        </div>
+        <ul class="text-sm text-zinc-700 space-y-1.5 list-disc pl-5">
+          <li><strong>Login <em>Passwordless</em> (Referência iFood):</strong> Google OAuth ou código OTP de 6 dígitos por e-mail (Supabase Auth) + <strong>Cloudflare Turnstile</strong> (máx. 5 tentativas/IP a cada 15 min).</li>
+          <li><strong>Onboarding em 2 Passos:</strong> Escolha única de papel (<code class="font-mono text-xs">professional</code> | <code class="font-mono text-xs">company_pj</code> | <code class="font-mono text-xs">family_pf</code>) → Dados comuns (Nome, CPF/CNPJ com dígito verificador, WhatsApp E.164, Área principal, Termo LGPD/Não-CLT) → Complemento do papel (Categoria + Coren se enfermagem + 1–5 tags).</li>
+          <li><strong>Imutabilidade e Anti-Fraude:</strong> <code class="font-mono text-xs">documento_unico</code> e <code class="font-mono text-xs">whatsapp_e164</code> únicos (1 trial de 60d por CPF); papel imutável após criação; <code class="font-mono text-xs">sanitizer.server.ts</code> também valida <code class="font-mono text-xs">nome_exibicao</code>.</li>
+        </ul>
+        <details>
+          <summary class="cursor-pointer text-xs font-bold text-teal-800">Abrir contrato atômico de campos, RPC `api.concluir_onboarding` e testes SDD</summary>
+          <div class="mt-3 space-y-3 text-xs text-zinc-700">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-zinc-200">
+                <thead class="bg-zinc-100"><tr><th class="border p-2 text-left">Campo</th><th class="border p-2 text-left">Validação Exata</th><th class="border p-2 text-left">Erro UX</th></tr></thead>
+                <tbody>
+                  <tr><td class="border p-2 font-mono">papel</td><td class="border p-2">Enum sem `'admin'`; imutável.</td><td class="border p-2">Tipo inválido ou não alterável.</td></tr>
+                  <tr><td class="border p-2 font-mono">documento_unico</td><td class="border p-2">11 (CPF) ou 14 (CNPJ) dígitos + dígitos verificadores + UNIQUE.</td><td class="border p-2">CPF/CNPJ inválido ou já cadastrado.</td></tr>
+                  <tr><td class="border p-2 font-mono">whatsapp_e164</td><td class="border p-2"><code class="font-mono">^\+55[1-9]{2}9\d{8}$</code> + UNIQUE.</td><td class="border p-2">WhatsApp inválido ou já vinculado.</td></tr>
+                  <tr><td class="border p-2 font-mono">coren_numero</td><td class="border p-2">Obrigatório (5–8 dígitos) se enfermagem; nulo se cuidador.</td><td class="border p-2">Coren obrigatório para categoria.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Transação Atômica (`POST /api/onboarding` → `api.concluir_onboarding`):</strong> Verifica JWT + Turnstile → grava <code class="font-mono">pessoa</code>, <code class="font-mono">papel_pessoa</code>, <code class="font-mono">contato_privado</code>, <code class="font-mono">termo_aceite</code> e (<code class="font-mono">perfil_profissional</code> + <code class="font-mono">perfil_area</code> + <code class="font-mono">credencial</code> ou <code class="font-mono">assinatura</code> PJ).</p>
+            <p><strong>Aceite SDD:</strong> (1) Sucesso trial 60d; (2) Recusa HTTP 409 em CPF duplicado; (3) Recusa nome com telefone; (4) Recusa <code class="font-mono">papel='admin'</code>; (5) Recusa CPF/CNPJ matematicamente inválido.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- REQ-02 -->
+      <section id="req-02" data-status="detalhado" class="req-card bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">REQ-02 · 2/11</span>
+            <h2 class="text-xl font-bold text-zinc-900">Catálogo Oficial de Áreas (`area`), Especialidades, Slug e Pausa</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">Detalhado (Atômico)</span>
+        </div>
+        <ul class="text-sm text-zinc-700 space-y-1.5 list-disc pl-5">
+          <li><strong>Catálogo Fechado (Fecha `A14`):</strong> Tabela <code class="font-mono text-xs">public.area</code> com distritos/bairros oficiais de SP (foco inicial Zona Sul + Grande ABC + Centro + demais zonas + Campinas/Baixada). Máximo de <strong>1 área principal + 4 secundárias (5 áreas)</strong> por perfil.</li>
+          <li><strong>Especialidades com Trava Legal (`RN-09`):</strong> 10 tags fechadas; até 5 por perfil. Categoria <code class="font-mono text-xs">cuidador</code> fica bloqueada no banco de selecionar tags privativas de enfermagem (ex.: <code class="font-mono text-xs">uti_adulto</code>, <code class="font-mono text-xs">medicacao_acesso</code>).</li>
+          <li><strong>`slug` Imutável &amp; Modo Pausado (iFood):</strong> <code class="font-mono text-xs">app.gerar_slug_unico(nome, area)</code> resolve homônimos (<code class="font-mono text-xs">-2</code>, <code class="font-mono text-xs">-3</code>) e não muda após criação. Toggle <code class="font-mono text-xs">publicado = false</code> retira o perfil da vitrine sem apagar avaliações nem conversas abertas.</li>
+        </ul>
+        <details>
+          <summary class="cursor-pointer text-xs font-bold text-teal-800">Abrir lista das 10 especialidades, RPC `atualizar_perfil_profissional` e testes SDD</summary>
+          <div class="mt-3 space-y-2 text-xs text-zinc-700">
+            <p><strong>10 Especialidades Fechadas:</strong> <em>Livres (Cuidador + Enfermagem):</em> <code class="font-mono">ilpi_demencias</code>, <code class="font-mono">pos_operatorio</code>, <code class="font-mono">acompanhamento_hospitalar</code>, <code class="font-mono">cuidados_paliativos</code>. <em>Exigem Coren:</em> <code class="font-mono">home_care_nead</code>, <code class="font-mono">uti_adulto</code>, <code class="font-mono">uti_ped_neo</code>, <code class="font-mono">curativos_complexos</code>, <code class="font-mono">dispositivos_invasivos</code>, <code class="font-mono">medicacao_acesso</code>.</p>
+            <p><strong>RPCs:</strong> <code class="font-mono">api.atualizar_perfil_profissional(bio, area_principal, areas_sec, especialidades)</code> (nunca toca nota/selo/trial/slug) e <code class="font-mono">api.alternar_disponibilidade(p_publicado)</code>.</p>
+            <p><strong>Aceite SDD:</strong> (1) Recusa 6ª área; (2) Recusa tag clínica para cuidador; (3) Homônimos geram <code class="font-mono">-2</code>; (4) Pausa retorna 404 em <code class="font-mono">/p/:slug</code> preservando histórico.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- REQ-03 -->
+      <section id="req-03" data-status="detalhado" class="req-card bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">REQ-03 · 3/11</span>
+            <h2 class="text-xl font-bold text-zinc-900">Vitrine Regional, Ranking ("Melhores") e SSR OpenGraph (`/p/:slug`)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">Detalhado (Atômico)</span>
+        </div>
+        <ul class="text-sm text-zinc-700 space-y-1.5 list-disc pl-5">
+          <li><strong>Destaque + Ordenação Justa:</strong> Carrossel topo *"Melhores da [Zona]"* (até 6 perfis com Selo) + lista paginada (20/página) ordenada por <code class="font-mono text-xs">selo_recomendacao DESC, coren_verificado DESC, (total_avaliacoes &gt;= 3) DESC, nota_media DESC</code> — sem venda de posição.</li>
+          <li><strong>Zero Duplicidade &amp; Anti-Doxxing:</strong> View <code class="font-mono text-xs">api.vitrine_profissionais</code> retorna 1 linha por profissional (<code class="font-mono text-xs">eh_principal = true</code> + <code class="font-mono text-xs">+N bairros</code>); exibe apenas <strong>Primeiro Nome + Inicial</strong> (<code class="font-mono text-xs">Mariana S.</code>) e oculta o número literal do Coren na vitrine pública.</li>
+          <li><strong>SSR na Borda (WhatsApp Preview):</strong> Rota <code class="font-mono text-xs">/p/:slug</code> no Cloudflare Worker injeta <code class="font-mono text-xs">og:title</code>, <code class="font-mono text-xs">og:description</code> e <code class="font-mono text-xs">relato_publico</code> sem JS; perfil pausado ou expirado retorna HTTP <code class="font-mono text-xs">404</code>.</li>
+        </ul>
+        <details>
+          <summary class="cursor-pointer text-xs font-bold text-teal-800">Abrir parâmetros de URL, estados de UI e testes SDD</summary>
+          <div class="mt-3 space-y-2 text-xs text-zinc-700">
+            <p><strong>Query String (`/explorar`):</strong> <code class="font-mono">?zona=zona_sul&amp;area=sp-zs-moema&amp;categoria=tecnico&amp;esp=ilpi_demencias&amp;selo=1&amp;pagina=1</code>.</p>
+            <p><strong>RPC de Busca:</strong> <code class="font-mono">api.buscar_profissionais(...)</code> usa <code class="font-mono">EXISTS</code> em <code class="font-mono">perfil_area</code> (acha quem atende no bairro mesmo como área secundária sem duplicar card).</p>
+            <p><strong>Aceite SDD:</strong> (1) Sem duplicidade multi-bairro; (2) Profissional com 8 avaliações 4,85 + Selo ganha de 1 avaliação 5,0; (3) HTML SSR sem número de Coren/CPF/WhatsApp; (4) Estado vazio e erro amigáveis.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- REQ-04 -->
+      <section id="req-04" data-status="detalhado" class="req-card bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">REQ-04 · 4/11</span>
+            <h2 class="text-xl font-bold text-zinc-900">Chat Blindado, Sanitizador Anti-Evasão e Cota PF (5/24h)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">Detalhado (Atômico)</span>
+        </div>
+        <ul class="text-sm text-zinc-700 space-y-1.5 list-disc pl-5">
+          <li><strong>Direção &amp; Cota PF:</strong> Apenas <code class="font-mono text-xs">company_pj</code> ativa (ilimitado) e <code class="font-mono text-xs">family_pf</code> (máx. <strong>5 novas conversas em 24h</strong>) iniciam chat; profissional apenas responde enquanto em trial/ativo.</li>
+          <li><strong>Sanitizador Inteligente (Server + SQL):</strong> Bloqueia blocos contíguos de 8–13 dígitos, 5+ números por extenso seguidos, links (<code class="font-mono text-xs">wa.me</code>, redes), <code class="font-mono text-xs">@perfil</code>, e-mails e convites de fuga — <strong>sem falso positivo</strong> em datas/horários/valores (ex.: *"dia 20/12 das 07:00 às 19:00, R$ 300"* passa).</li>
+          <li><strong>Paywall Real (`A5`):</strong> <code class="font-mono text-xs">api.listar_minhas_conversas()</code> retorna <code class="font-mono text-xs">ultima_previa = NULL</code> e apenas <code class="font-mono text-xs">mensagens_retidas</code> para quem expirou; sem <em>polling</em> em loop na UI.</li>
+        </ul>
+        <details>
+          <summary class="cursor-pointer text-xs font-bold text-teal-800">Abrir regras de `sanitizer.server.ts`, limites e testes SDD</summary>
+          <div class="mt-3 space-y-2 text-xs text-zinc-700">
+            <p><strong>Limites:</strong> Máx. 1.000 chars/mensagem; rate limit 30 msgs/min/usuário; 1 <code class="font-mono">conversa</code> única por par <code class="font-mono">(contratante_id, profissional_id)</code>.</p>
+            <p><strong>Aceite SDD:</strong> (1) Data/hora/R$ permitidos; (2) <code class="font-mono">(11) 9 8888-7777</code> e *"nove oito sete seis cinco"* retornam HTTP 422; (3) 6ª conversa PF em 24h retorna HTTP 403; (4) API não entrega texto a expirado; (5) RLS impede usuário C ler chat A↔B.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- REQ-05 -->
+      <section id="req-05" data-status="detalhado" class="req-card bg-white border border-zinc-200 rounded-lg p-6 space-y-4 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">REQ-05 · 5/11</span>
+            <h2 class="text-xl font-bold text-zinc-900">Motor de Notificações WhatsApp (`app.saida` + Cron Worker)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">Detalhado (Atômico)</span>
+        </div>
+        <ul class="text-sm text-zinc-700 space-y-1.5 list-disc pl-5">
+          <li><strong>100% Cloud Sem n8n:</strong> Cron de 1 min do Cloudflare Worker chama <code class="font-mono text-xs">app.reservar_lote_saida(20)</code> com <code class="font-mono text-xs">FOR UPDATE SKIP LOCKED</code> (zero duplicação em concorrência).</li>
+          <li><strong>4 Eventos Suportados:</strong> <code class="font-mono text-xs">chat_whatsapp</code> (cooldown 5 min), <code class="font-mono text-xs">trial_aviso</code> (régua diária <code class="font-mono">D-7 / D-1 / D+1</code> com chave idempotente), <code class="font-mono text-xs">credencial_resultado</code> e <code class="font-mono text-xs">assinatura_aviso</code> (<code class="font-mono">past_due</code>).</li>
+          <li><strong>Provedor &amp; Segurança:</strong> Adaptador HTTP para <strong>Meta Cloud API oficial</strong> (padrão recomendado com templates <em>Utility</em>) ou Z-API; nunca envia o texto do chat no WhatsApp; backoff até 3 tentativas → <code class="font-mono">failed</code> + Kill Switch <code class="font-mono">FEATURE_WHATSAPP_ENABLED</code>.</li>
+        </ul>
+        <details>
+          <summary class="cursor-pointer text-xs font-bold text-teal-800">Abrir extensão SQL de `app.saida` e critérios SDD</summary>
+          <div class="mt-3 space-y-2 text-xs text-zinc-700">
+            <p><strong>Colunas operacionais:</strong> <code class="font-mono">status ('pending'|'processing'|'sent'|'failed')</code>, <code class="font-mono">chave_idempotencia UNIQUE</code>, <code class="font-mono">proxima_tentativa_em</code> (2 min, 4 min), <code class="font-mono">ultimo_erro</code>.</p>
+            <p><strong>Aceite SDD:</strong> (1) 4 msgs seguidas geram só 1 aviso em 5 min; (2) 2 Crons simultâneos não duplicam envio; (3) 3 falhas HTTP 503 marcam <code class="font-mono">failed</code> sem loop; (4) Régua <code class="font-mono">trial_D-1</code> idempotente; (5) Kill Switch bloqueia disparos.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- BLOCO B: ESCOPO MAPEADO · A DETALHAR (REQ-06 A REQ-11)         -->
+      <!-- ============================================================== -->
+      <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-800 pt-4">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        Bloco B · Requisitos com Escopo Definido (A Detalhar em Nível Atômico)
+      </div>
+
+      <!-- REQ-06 -->
+      <section id="req-06" data-status="pendente" class="req-card bg-amber-50/40 border border-amber-200 rounded-lg p-6 space-y-3 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">REQ-06 · 6/11 (Próximo da Fila)</span>
+            <h2 class="text-lg font-bold text-zinc-900">Avaliações, Selo de Recomendação ("Super CareLink"), Contestação e Retirada (`CL-17`)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">A Detalhar</span>
+        </div>
+        <p class="text-sm text-zinc-700"><strong>Já definido:</strong> 1 avaliação por conversa real (1–5 estrelas + elogio); Selo automático via trigger SQL (&ge;3 relatos, média &ge;4,70, credencial verificada); retirada auditada (<code class="font-mono text-xs">api.retirar_avaliacao</code> / <code class="font-mono text-xs">CL-17</code>).</p>
+        <p class="text-xs text-amber-900"><strong>O que falta detalhar (padrão iFood):</strong> Regra mínima para liberar botão de avaliar (ex.: após resposta mútua no chat), janela de dias para avaliar, fluxo de réplica/contestação pelo profissional e regra de remoção por ofensa.</p>
+      </section>
+
+      <!-- REQ-07 -->
+      <section id="req-07" data-status="pendente" class="req-card bg-amber-50/40 border border-amber-200 rounded-lg p-6 space-y-3 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">REQ-07 · 7/11</span>
+            <h2 class="text-lg font-bold text-zinc-900">Verificação de Credenciais (Coren-SP / SIGEN e Critério de Cuidador) + Storage `evidencias`</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">A Detalhar</span>
+        </div>
+        <p class="text-sm text-zinc-700"><strong>Já definido:</strong> Bucket privado <code class="font-mono text-xs">evidencias</code>; conferência administrativa no Coren-SP/SIGEN; aprovação via <code class="font-mono text-xs">admin</code> com aviso via <code class="font-mono text-xs">app.saida</code>.</p>
+        <p class="text-xs text-amber-900"><strong>O que falta detalhar (padrão iFood Entregadores):</strong> Critério exato para aprovar <strong>Cuidador</strong> (sem Coren), tipos de arquivo/tamanho máx., fluxo de reenvio quando reprovado e política de expiração de URL assinada.</p>
+      </section>
+
+      <!-- REQ-08 -->
+      <section id="req-08" data-status="pendente" class="req-card bg-amber-50/40 border border-amber-200 rounded-lg p-6 space-y-3 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">REQ-08 · 8/11</span>
+            <h2 class="text-lg font-bold text-zinc-900">Assinaturas (R$ 25 / R$ 100), Carência (`past_due`), Gateway PIX/Cartão e NFSe</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">A Detalhar</span>
+        </div>
+        <p class="text-sm text-zinc-700"><strong>Já definido:</strong> Tabelas <code class="font-mono text-xs">assinatura → periodo → cobranca</code> + <code class="font-mono text-xs">app.evento_provedor</code> (webhook HMAC idempotente); R$ 25 após 60d grátis e R$ 100 PJ desde Dia 1.</p>
+        <p class="text-xs text-amber-900"><strong>O que falta detalhar (padrão Clube iFood / Parceiro):</strong> Gateway recomendado (ex.: Asaas para PIX + NFSe automática PJ), dias de carência em <code class="font-mono text-xs">past_due</code>, cancelamento 1-clique mantendo saldo de dias, e estorno/chargeback.</p>
+      </section>
+
+      <!-- REQ-09 -->
+      <section id="req-09" data-status="pendente" class="req-card bg-amber-50/40 border border-amber-200 rounded-lg p-6 space-y-3 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">REQ-09 · 9/11</span>
+            <h2 class="text-lg font-bold text-zinc-900">Denúncias, Moderação, Suspensão e Anti-Fraude (PJ Disfarçada de PF)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">A Detalhar</span>
+        </div>
+        <p class="text-sm text-zinc-700"><strong>Já definido:</strong> Cota de 5 chats/24h para PF e auditoria de evasão no chat.</p>
+        <p class="text-xs text-amber-900"><strong>O que falta detalhar:</strong> Botão de denúncia no chat/perfil, motivos pré-definidos, limiar de suspensão preventiva, bloqueio de reincidência por CPF/CNPJ/WhatsApp e fluxo de desbloqueio.</p>
+      </section>
+
+      <!-- REQ-10 -->
+      <section id="req-10" data-status="pendente" class="req-card bg-amber-50/40 border border-amber-200 rounded-lg p-6 space-y-3 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">REQ-10 · 10/11</span>
+            <h2 class="text-lg font-bold text-zinc-900">LGPD na Prática (Termos Não-CLT, Exportação, Exclusão/Anonimização e Retenção)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">A Detalhar</span>
+        </div>
+        <p class="text-sm text-zinc-700"><strong>Já definido:</strong> Aceite versionado em <code class="font-mono text-xs">termo_aceite</code>; dados sintéticos fora de produção.</p>
+        <p class="text-xs text-amber-900"><strong>O que falta detalhar:</strong> Exclusão/anonimização pelo titular preservando hash anti-2º-trial e obrigações fiscais de cobrança, exportação de dados pessoais e prazo de descarte de fotos em <code class="font-mono text-xs">evidencias</code>.</p>
+      </section>
+
+      <!-- REQ-11 -->
+      <section id="req-11" data-status="pendente" class="req-card bg-amber-50/40 border border-amber-200 rounded-lg p-6 space-y-3 print-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">REQ-11 · 11/11</span>
+            <h2 class="text-lg font-bold text-zinc-900">Backoffice Admin Mínimo, Feature Flags (Kill Switches), Observabilidade e RPO/RTO</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">A Detalhar</span>
+        </div>
+        <p class="text-sm text-zinc-700"><strong>Já definido:</strong> Papel <code class="font-mono text-xs">admin</code> isolado, auditoria em <code class="font-mono text-xs">app.auditoria_operacao</code> e Supabase Pro (PITR) antes da produção.</p>
+        <p class="text-xs text-amber-900"><strong>O que falta detalhar:</strong> Telas enxutas do Admin (fila Coren, denúncias, falhas <code class="font-mono text-xs">app.saida</code>, KPIs de conversão), chaves para pausar chat/cobrança em incidente S1/S2 e roteiro de backup/restauração.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var search = document.getElementById('reqSearch');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.req-card'));
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.status-filter'));
+      var currentStatus = 'all';
+
+      function applyFilters() {
+        var q = (search && search.value ? search.value : '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          var statusOk = (currentStatus === 'all' || card.getAttribute('data-status') === currentStatus);
+          var textOk = (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+          card.style.display = (statusOk && textOk) ? '' : 'none';
+        });
+      }
+
+      if (search) search.addEventListener('input', applyFilters);
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentStatus = btn.getAttribute('data-status');
+          filterBtns.forEach(function (b) {
+            b.className = 'status-filter px-2.5 py-1 rounded bg-white border border-zinc-300 text-zinc-700 cursor-pointer';
+          });
+          btn.className = 'status-filter px-2.5 py-1 rounded bg-zinc-900 text-white cursor-pointer';
+          applyFilters();
+        });
+      });
+
+      var mobileBtn = document.getElementById('mobileTocBtn');
+      var sidebar = document.getElementById('sidebar');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-14');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-40');
+          sidebar.classList.toggle('w-72');
+          sidebar.classList.toggle('shadow-xl');
+        });
+      }
+
+      var toggleBtn = document.getElementById('toggleDetailsBtn');
+      if (toggleBtn) {
+        var opened = false;
+        toggleBtn.addEventListener('click', function () {
+          opened = !opened;
+          document.querySelectorAll('details').forEach(function (d) { d.open = opened; });
+          toggleBtn.textContent = opened ? 'Fechar contratos técnicos' : 'Abrir todos os contratos técnicos';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
